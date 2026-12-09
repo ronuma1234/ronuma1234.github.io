@@ -7,8 +7,6 @@ export default function MorePoints({ points, shown = 3 }: { points: string[]; sh
   const [open, setOpen] = useState(false);
   const id = useId();
   const btn = useRef<HTMLButtonElement>(null);
-  const first = points.slice(0, shown), rest = points.slice(shown);
-
   const toggle = () => {
     const closing = open;
     const before = btn.current?.getBoundingClientRect().top ?? 0;
@@ -22,18 +20,17 @@ export default function MorePoints({ points, shown = 3 }: { points: string[]; sh
     }
   };
 
+  // Phones show the first `shown` points; wide screens (two columns) show one full row.
+  const cls = (i: number) => (i < Math.min(shown, 2) ? undefined : i < shown ? "wide-extra" : "extra");
+  const hasMore = points.length > Math.min(shown, 2);
+
   return (
-    <div className="detail">
-      <ul>{first.map((p) => <li key={p}>{p}</li>)}</ul>
-      {rest.length > 0 && (
-        <>
-          <ul id={id} className={`more-list${open ? " open" : ""}`}>
-            {rest.map((p) => <li key={p}>{p}</li>)}
-          </ul>
-          <button ref={btn} type="button" className="more-btn" aria-expanded={open} aria-controls={id} onClick={toggle}>
-            {open ? "Show less" : "Show more"}<span aria-hidden="true">{open ? " −" : " +"}</span>
-          </button>
-        </>
+    <div className={`detail${open ? " open" : ""}${points.length > shown ? " has-more" : ""}`}>
+      <ul id={id}>{points.map((p, i) => <li key={p} className={cls(i)}>{p}</li>)}</ul>
+      {hasMore && (
+        <button ref={btn} type="button" className="more-btn" aria-expanded={open} aria-controls={id} onClick={toggle}>
+          {open ? "Show less" : "Show more"}<span aria-hidden="true">{open ? " −" : " +"}</span>
+        </button>
       )}
     </div>
   );

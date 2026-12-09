@@ -204,7 +204,19 @@ html:not(.js) .more-btn{display:none}
 .rev figcaption{margin-top:auto;padding-top:28px;display:flex;align-items:center;gap:14px;font-size:13.5px;color:var(--mute);line-height:1.4}
 .rev figcaption .who{display:flex;flex-direction:column;min-width:0}
 .rev figcaption strong{color:var(--text);font-size:15.5px;font-weight:600}
-.rev .sk-av{width:52px;height:52px}
+.rev .sk-av{width:60px;height:60px}
+.toon .o{stroke:#1d1d1f;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.toon path.o:not(.skin):not(.hair){fill:none}
+.toon .shirt{fill:#ececef}
+.toon .skin{fill:#f2d5c0}
+.toon .hair{fill:#7a5236}
+.toon .beard{fill:#5b3e2b}
+.toon .mouth{fill:#5a2620;stroke:#1d1d1f;stroke-width:1;stroke-linejoin:round}
+.toon .teeth{fill:#fff}
+.toon .strand{fill:none;stroke:#4a321f;stroke-width:1;stroke-linecap:round}
+.toon .brow{fill:none;stroke:#4a321f;stroke-width:1.6;stroke-linecap:round}
+.toon .frame{fill:none;stroke:#1d1d1f;stroke-width:2;stroke-linecap:round}
+.toon .eye{fill:none;stroke:#1d1d1f;stroke-width:1.1;stroke-linecap:round}
 .rev-nav{display:flex;justify-content:flex-end;gap:12px;margin-top:20px}
 .rev-btn{width:40px;height:40px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;cursor:pointer;background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--text);transition:background .2s,opacity .2s}
 .rev-btn:hover:not(:disabled){background:color-mix(in srgb,var(--text) 16%,transparent)}

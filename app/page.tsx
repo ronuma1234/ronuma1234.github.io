@@ -3,6 +3,15 @@ import Motion from "./Motion";
 import ThemeToggle from "./ThemeToggle";
 // The SVG drawings in ./Portrait (Portrait, HeroScene) are kept so we can switch back.
 const BP = process.env.NEXT_PUBLIC_BASE_PATH || "";
+// One-line switch: "sketch" shows the ink outline drawing, "photo" shows the original picture.
+const ART: "sketch" | "photo" = "sketch";
+const art = ART === "sketch"
+  ? { hero: "robert-sketch", avatar: "robert-sketch-avatar",
+      heroAlt: "Ink sketch of Robert, in glasses and a quarter-zip, talking two colleagues through a plan at a meeting table with an open laptop. A whiteboard behind him lists initiatives and a quarterly roadmap.",
+      avatarAlt: "Ink sketch of Robert Onuma" }
+  : { hero: "robert-meeting", avatar: "robert-avatar",
+      heroAlt: "Robert, in glasses and a navy quarter-zip, talking two colleagues through a plan at a meeting table with an open laptop. A whiteboard behind him lists initiatives and a quarterly roadmap.",
+      avatarAlt: "Robert Onuma" };
 import { profile, proof, chapters, caseStudy, aiCatches, skills, quotes, type Chapter } from "./data";
 
 const SHOWN = 3;
@@ -98,9 +107,8 @@ export default function Home() {
           </div>
           <div className="stage">
             <picture>
-              <source srcSet={`${BP}/robert-meeting.webp`} type="image/webp" />
-              <img className="hero-photo" src={`${BP}/robert-meeting.jpg`} width={1536} height={1024} fetchPriority="high"
-                alt="Robert, in glasses and a navy quarter-zip, talking two colleagues through a plan at a meeting table with an open laptop. A whiteboard behind him lists initiatives and a quarterly roadmap." />
+              <source srcSet={`${BP}/${art.hero}.webp`} type="image/webp" />
+              <img className={`hero-photo is-${ART}`} src={`${BP}/${art.hero}.jpg`} width={1536} height={1024} fetchPriority="high" alt={art.heroAlt} />
             </picture>
           </div>
         </header>
@@ -190,8 +198,8 @@ export default function Home() {
           <div className="wrap">
             <div className="mini">
               <picture>
-                <source srcSet={`${BP}/robert-avatar.webp`} type="image/webp" />
-                <img className="mini-photo" src={`${BP}/robert-avatar.jpg`} width={400} height={400} loading="lazy" alt="Robert Onuma" />
+                <source srcSet={`${BP}/${art.avatar}.webp`} type="image/webp" />
+                <img className={`mini-photo is-${ART}`} src={`${BP}/${art.avatar}.jpg`} width={400} height={400} loading="lazy" alt={art.avatarAlt} />
               </picture>
             </div>
             <h2 id="next-h">Available {profile.available}.</h2>

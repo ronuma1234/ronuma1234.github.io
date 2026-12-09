@@ -4,7 +4,7 @@ A static Next.js site, deployed to GitHub Pages by `.github/workflows/deploy.yml
 
 - Content: edit `app/data.ts` (hero proof figures, the four chapters, AI examples, skills, quotes). Page layout is in `app/page.tsx`, styles in `app/globals.css`, scroll/count-up motion in `app/Motion.tsx`.
 - Case study screenshots: put sanitised images in `public/case-study/` and list them in `caseStudy.images` in `app/data.ts`; until then a "coming soon" panel shows.
-- Illustrated portrait: hand-built SVG in `app/Portrait.tsx` (pass `glasses` to add glasses).
+- Illustrated portrait: hand-built SVG in `app/Portrait.tsx`.
 - Link preview image: `public/og.png` (1200×630). Favicon: `app/icon.svg`.
 - Run locally: `npm install`, then `npm run dev` and open http://localhost:3000
 - Build: `npm run build` writes the static site to `out/`.

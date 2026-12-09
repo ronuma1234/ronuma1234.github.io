@@ -1,7 +1,8 @@
 import CopyEmail from "./CopyEmail";
 import Motion from "./Motion";
 import ThemeToggle from "./ThemeToggle";
-import Portrait, { HeroScene } from "./Portrait";
+// The SVG drawings in ./Portrait (Portrait, HeroScene) are kept so we can switch back.
+const BP = process.env.NEXT_PUBLIC_BASE_PATH || "";
 import { profile, proof, chapters, caseStudy, aiCatches, skills, quotes, type Chapter } from "./data";
 
 const SHOWN = 3;
@@ -95,7 +96,13 @@ export default function Home() {
             <a className="link" href={profile.github}>GitHub <span aria-hidden="true">›</span></a>
             <a className="link" href={profile.linkedin}>LinkedIn <span aria-hidden="true">›</span></a>
           </div>
-          <div className="stage"><HeroScene className="hero-art" /></div>
+          <div className="stage">
+            <picture>
+              <source srcSet={`${BP}/robert-meeting.webp`} type="image/webp" />
+              <img className="hero-photo" src={`${BP}/robert-meeting.jpg`} width={1536} height={1024} fetchPriority="high"
+                alt="Robert, in glasses and a navy quarter-zip, talking two colleagues through a plan at a meeting table with an open laptop. A whiteboard behind him lists initiatives and a quarterly roadmap." />
+            </picture>
+          </div>
         </header>
 
         <section className="highlights" id="highlights" aria-labelledby="hl-h">
@@ -181,7 +188,12 @@ export default function Home() {
 
         <section className="next" id="next" aria-labelledby="next-h">
           <div className="wrap">
-            <div className="mini"><Portrait className="mini-art" label="Illustrated portrait of Robert" /></div>
+            <div className="mini">
+              <picture>
+                <source srcSet={`${BP}/robert-avatar.webp`} type="image/webp" />
+                <img className="mini-photo" src={`${BP}/robert-avatar.jpg`} width={400} height={400} loading="lazy" alt="Robert Onuma" />
+              </picture>
+            </div>
             <h2 id="next-h">Available {profile.available}.</h2>
             <p className="tagline">Permanent or contract. Between product and engineering, boosted by AI.</p>
             <div className="ctas">
@@ -196,7 +208,7 @@ export default function Home() {
       </main>
       <footer className="foot">
         <p>Off the clock: sudoku, karaoke, and reading about game theory.</p>
-        <p>© 2026 {profile.name}. Portrait is an original illustration.</p>
+        <p>© 2026 {profile.name}.</p>
       </footer>
       <Motion />
     </>

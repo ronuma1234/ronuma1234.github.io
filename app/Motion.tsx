@@ -57,13 +57,18 @@ export default function Motion() {
         if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
       });
     };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    // Fade the nav's right edge only while there are more links to scroll to.
+    const bar = document.querySelector<HTMLElement>("nav .links");
+    const edge = () => { if (bar) bar.classList.toggle("more", bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 2); };
+    bar?.addEventListener("scroll", edge, { passive: true });
+    const onScroll = () => { edge(); if (!raf) raf = requestAnimationFrame(update); };
+    edge();
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
       reveal.disconnect(); counters.disconnect();
-      window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll);
+      window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); bar?.removeEventListener("scroll", edge);
     };
   }, []);
   return null;

@@ -3,15 +3,17 @@ import Motion from "./Motion";
 import ThemeToggle from "./ThemeToggle";
 // The SVG drawings in ./Portrait (Portrait, HeroScene) are kept so we can switch back.
 const BP = process.env.NEXT_PUBLIC_BASE_PATH || "";
-// One-line switch: "sketch" shows the ink outline drawing, "photo" shows the original picture.
-const ART: "sketch" | "photo" = "sketch";
-const art = ART === "sketch"
-  ? { hero: "robert-sketch", avatar: "robert-sketch-avatar",
-      heroAlt: "Ink sketch of Robert, in glasses and a quarter-zip, talking two colleagues through a plan at a meeting table with an open laptop. A whiteboard behind him lists initiatives and a quarterly roadmap.",
-      avatarAlt: "Ink sketch of Robert Onuma" }
-  : { hero: "robert-meeting", avatar: "robert-avatar",
-      heroAlt: "Robert, in glasses and a navy quarter-zip, talking two colleagues through a plan at a meeting table with an open laptop. A whiteboard behind him lists initiatives and a quarterly roadmap.",
-      avatarAlt: "Robert Onuma" };
+// One-line switch: "colour" = colour sketch, "sketch" = ink outline only, "photo" = the original picture.
+const ART = "colour" as "colour" | "sketch" | "photo";
+const SCENE = "talking two colleagues through a plan at a meeting table with an open laptop. A whiteboard behind him lists initiatives and a quarterly roadmap.";
+const art = {
+  colour: { hero: "robert-colour", avatar: "robert-colour-avatar",
+    heroAlt: `Colour sketch of Robert, in glasses and a navy quarter-zip, ${SCENE}`, avatarAlt: "Colour sketch of Robert Onuma" },
+  sketch: { hero: "robert-sketch", avatar: "robert-sketch-avatar",
+    heroAlt: `Ink sketch of Robert, in glasses and a quarter-zip, ${SCENE}`, avatarAlt: "Ink sketch of Robert Onuma" },
+  photo: { hero: "robert-meeting", avatar: "robert-avatar",
+    heroAlt: `Robert, in glasses and a navy quarter-zip, ${SCENE}`, avatarAlt: "Robert Onuma" },
+}[ART];
 import { profile, proof, chapters, caseStudy, aiCatches, skills, quotes, type Chapter } from "./data";
 
 const SHOWN = 3;

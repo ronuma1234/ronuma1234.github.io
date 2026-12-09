@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   // public/og.png: link-preview card (name, role, one headline figure).
   openGraph: {
     title, description, type: "profile", url: "/",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Ink sketch of Robert Onuma talking colleagues through a plan at a meeting table. I fix what others miss. £20k a month saved by replacing an outside vendor." }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Colour sketch of Robert Onuma talking colleagues through a plan at a meeting table. I fix what others miss. £20k a month saved by replacing an outside vendor." }],
   },
   twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
 };

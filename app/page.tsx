@@ -16,6 +16,7 @@ const art = {
 }[ART];
 import ApprovalFlow from "./ApprovalFlow";
 import MorePoints from "./MorePoints";
+import { DegreeTimeline, MscVenn, TrialResults } from "./FoundationViz";
 import { profile, proof, chapters, aiCatches, skills, quotes, type Chapter } from "./data";
 
 const SHOWN = 3;
@@ -105,11 +106,12 @@ export default function Home() {
             <h2 id="built-h" className="rv">{foundations.title}</h2>
             <p className="lead rv">{foundations.lead}</p>
             <div className="b-grid">
-              <div className="tile rv"><b>First</b><span>BSc Computer Science, University of Liverpool, 2020–23.</span></div>
-              <div className="tile rv"><b>2 MScs</b><span>King&apos;s College London: Advanced Software Engineering (Merit), then Computational Finance (Merit).</span></div>
-              <div className="tile rv">
+              <div className="tile b-card rv"><b>First</b><span>BSc Computer Science, University of Liverpool, 2020–23. First-class honours.</span><DegreeTimeline /><span className="tile-links" /></div>
+              <div className="tile b-card rv"><b>2 MScs</b><span>King&apos;s College London: Advanced Software Engineering, then Computational Finance. Both with Merit.</span><MscVenn /><span className="tile-links" /></div>
+              <div className="tile b-card rv">
                 <b>96%</b>
-                <span>backed launching SustainabilityCoin, the ERC20 token I built and tested in a 50-person randomised trial. 88% said they&apos;d act more sustainably.</span>
+                <span>backed launching SustainabilityCoin, the ERC20 token I built and tested in a 50-person randomised trial.</span>
+                <TrialResults />
                 <span className="tile-links">
                   {foundations.links?.map((l) => <a key={l.href} className="link" href={l.href}>{l.label} <span aria-hidden="true">›</span></a>)}
                 </span>

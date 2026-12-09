@@ -12,15 +12,15 @@ export const metadata: Metadata = {
   // public/og.png: link-preview card (name, role, one headline figure).
   openGraph: {
     title, description, type: "profile", url: "/",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Robert Onuma, AI Product Engineer. £20k a month saved by replacing an outside vendor." }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Robert Onuma, illustrated portrait. I fix what others miss. £20k a month saved by replacing an outside vendor." }],
   },
   twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f1ea" },
-    { media: "(prefers-color-scheme: dark)", color: "#0e0f11" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
 };
 
@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap"
           rel="stylesheet"
         />
       </head>

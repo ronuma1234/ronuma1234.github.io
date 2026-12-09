@@ -42,6 +42,7 @@ export default function Motion() {
     const update = () => {
       raf = 0;
       const mid = window.innerHeight * 0.55;
+      root.style.setProperty("--hp", Math.min(1, window.scrollY / window.innerHeight).toFixed(4));
       if (log) {
         const r = log.getBoundingClientRect();
         const p = Math.max(0, Math.min(1, (mid - r.top) / r.height));

@@ -182,7 +182,7 @@ export function HeroScene({ className, label = "Illustration of Robert presentin
       <path d="M350 452 L478 432 L480 438 L352 458 Z" fill="#a9aeb7" />
       <path d="M352 452 L362 330 L486 316 L478 432 Z" fill="#2b2d31" />
       <path d="M362 444 L370 340 L478 328 L470 424 Z" fill="#f4f6fa" />
-      <path d="M380 414 L382 396 L396 394 L394 412 Z M404 410 L407 380 L421 378 L418 408 Z M428 406 L432 362 L446 360 L442 404 Z" fill="#d9480f" opacity={0.9} />
+      <path d="M380 414 L382 396 L396 394 L394 412 Z M404 410 L407 380 L421 378 L418 408 Z M428 406 L432 362 L446 360 L442 404 Z" fill="#0a66ff" opacity={0.9} />
       <path d="M380 382 L410 366 L430 352 L456 344" stroke="#1d1d1f" strokeWidth={3} fill="none" strokeLinecap="round" />
       <path d="M380 428 L462 418" stroke="#c9ccd2" strokeWidth={3} />
       <ellipse cx={490} cy={462} rx={14} ry={10} fill={SKIN} transform="rotate(-12 490 462)" />

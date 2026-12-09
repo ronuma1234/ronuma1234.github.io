@@ -92,12 +92,11 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:clamp(1
 .detail{max-width:720px}
 .detail ul{margin:0;padding:0;list-style:none}
 .detail li{padding:14px 0;border-top:1px solid var(--line);font-size:17px}
-.more summary{cursor:pointer;list-style:none;color:var(--acc-t);font-weight:500;padding:14px 0;border-top:1px solid var(--line)}
-.more summary::-webkit-details-marker{display:none}
-.more summary::after{content:" +";}
-.more[open] summary::after{content:" −"}
-.more .c,.more[open] .o{display:none}
-.more[open] .c{display:inline}
+.more-btn{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px 0;margin:0;font:500 17px var(--sans);color:var(--acc-t);cursor:pointer}
+.more-btn:hover{text-decoration:underline;text-underline-offset:4px}
+html:not(.js) .more-btn{display:none}
+.js .more-list:not(.open){display:none}
+@media (prefers-reduced-motion:no-preference){.more-list.open>li{animation:moreIn .45s cubic-bezier(.2,.7,.2,1) both}.more-list.open>li:nth-child(2){animation-delay:.06s}.more-list.open>li:nth-child(3){animation-delay:.12s}@keyframes moreIn{from{opacity:0;transform:translateY(-6px)}}}
 .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0}
 .chips li{font-size:13.5px;font-weight:500;line-height:1;padding:8px 13px;border-radius:99px;color:var(--text);background:color-mix(in srgb,var(--text) 5%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 80%,transparent)}
 .chips li.acc{color:var(--acc-t);background:color-mix(in srgb,var(--acc) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 30%,transparent)}

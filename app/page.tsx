@@ -15,26 +15,12 @@ const art = {
     heroAlt: `Robert, in glasses and a navy quarter-zip, ${SCENE}`, avatarAlt: "Robert Onuma" },
 }[ART];
 import ApprovalFlow from "./ApprovalFlow";
+import MorePoints from "./MorePoints";
 import { profile, proof, chapters, caseStudy, aiCatches, skills, quotes, type Chapter } from "./data";
 
 const SHOWN = 3;
 const foundations = chapters[0];
 const story = chapters.slice(1);
-
-function More({ points }: { points: string[] }) {
-  const shown = points.slice(0, SHOWN), more = points.slice(SHOWN);
-  return (
-    <div className="detail">
-      <ul>{shown.map((p) => <li key={p}>{p}</li>)}</ul>
-      {more.length > 0 && (
-        <details className="more">
-          <summary><span className="o">Show more</span><span className="c">Show less</span></summary>
-          <ul>{more.map((p) => <li key={p}>{p}</li>)}</ul>
-        </details>
-      )}
-    </div>
-  );
-}
 
 function Chips({ items, label, accentFirst = false }: { items: string[]; label: string; accentFirst?: boolean }) {
   return (
@@ -84,7 +70,7 @@ function Feature({ c, alt }: { c: Chapter; alt: boolean }) {
         <dl className="figs rv">
           {c.stats.map((s) => <div key={s.t}><dt>{s.v}</dt><dd>{s.t}</dd></div>)}
         </dl>
-        <More points={c.points} />
+        <MorePoints points={c.points} shown={SHOWN} />
         <Chips label="Tools and technologies" items={c.tags} />
         {c.caseStudy && <ApprovalFlow />}
         {c.caseStudy && <CaseTile />}

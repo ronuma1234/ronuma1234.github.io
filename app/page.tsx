@@ -112,7 +112,7 @@ export default function Home() {
               <div className="tile b-card rv"><b>2 MScs</b><span>King&apos;s College London: Advanced Software Engineering, then Computational Finance. Both with Merit.</span><MscVenn /><span className="tile-links" /></div>
               <div className="tile b-card rv">
                 <b>96%</b>
-                <span>backed launching SustainabilityCoin, the ERC20 token I built and tested in a 50-person randomised trial.</span>
+                <span>Backed SustainabilityCoin, the ERC20 token I built and tested in a 50-person randomised trial.</span>
                 <TrialResults />
                 <span className="tile-links">
                   {foundations.links?.map((l) => <a key={l.href} className="link" href={l.href}>{l.label} <span aria-hidden="true">›</span></a>)}

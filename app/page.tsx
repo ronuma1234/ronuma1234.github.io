@@ -16,6 +16,7 @@ const art = {
 }[ART];
 import ApprovalFlow from "./ApprovalFlow";
 import MorePoints from "./MorePoints";
+import HighlightViz from "./HighlightViz";
 import { DegreeTimeline, MscVenn, TrialResults } from "./FoundationViz";
 import { profile, proof, chapters, aiCatches, skills, quotes, type Chapter } from "./data";
 
@@ -88,11 +89,12 @@ export default function Home() {
             <h2 id="hl-h" className="rv">Highlights.</h2>
             <div className="hl-grid">
               {proof.map((p, i) => (
-                <div className={`tile rv${i === 3 ? " wide-text" : ""}`} key={p.label} style={{ ["--d" as string]: `${i * 0.08}s` }}>
+                <div className={`tile hl-card rv${i === 3 ? " wide-text" : ""}`} key={p.label} style={{ ["--d" as string]: `${i * 0.08}s` }}>
                   {p.text
                     ? <b>{p.text}</b>
                     : <b data-to={p.to} data-pre={p.pre} data-suf={p.suf}>{(p.pre || "") + p.to + (p.suf || "")}</b>}
                   <span>{p.label}</span>
+                  <HighlightViz i={i} />
                   <small>{p.from}</small>
                 </div>
               ))}

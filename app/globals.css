@@ -92,7 +92,7 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:clamp(1
 .detail ul{margin:0;padding:0;list-style:none}
 @media (min-width:900px){.detail ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,4vw,64px)}}
 .detail li{padding:14px 0;border-top:1px solid var(--line);font-size:17px}
-.more-btn{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px 0;margin:0;font:500 17px var(--sans);color:var(--acc-t);cursor:pointer}
+.more-btn{display:inline-block;text-align:left;background:none;border:0;padding:4px 0;margin:6px 0 0;font:500 17px var(--sans);color:var(--acc-t);cursor:pointer}
 .more-btn:hover{text-decoration:underline;text-underline-offset:4px}
 html:not(.js) .more-btn{display:none}
 .js .detail:not(.open) li.extra{display:none}

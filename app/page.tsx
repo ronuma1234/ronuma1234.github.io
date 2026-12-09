@@ -71,7 +71,7 @@ export default function Home() {
           <p className="eyebrow">Available {profile.available}</p>
           <h1>Robert Onuma.</h1>
           <p className="tagline">I fix what others miss.</p>
-          <p className="intro">AI product engineer, between product management and software engineering. I build AI that pays back in money and time.</p>
+          <p className="intro">AI product engineer: between product management and software engineering. I build AI that pays back in money and time.</p>
           <div className="ctas">
             <a className="btn" href={`mailto:${profile.email}`}>Email me</a>
             <a className="link" href={profile.github}>GitHub <span aria-hidden="true">›</span></a>

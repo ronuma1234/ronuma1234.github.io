@@ -17,6 +17,7 @@ const art = {
 import ApprovalFlow from "./ApprovalFlow";
 import MorePoints from "./MorePoints";
 import HighlightViz from "./HighlightViz";
+import SketchAvatar from "./SketchAvatar";
 import { DegreeTimeline, MscVenn, TrialResults } from "./FoundationViz";
 import { profile, proof, chapters, aiCatches, skills, quotes, type Chapter } from "./data";
 
@@ -146,11 +147,11 @@ export default function Home() {
             <h2 id="proof-h" className="eyebrow">What people say</h2>
             <figure className="quote rv">
               <blockquote><p>“{quotes.main.q}”</p></blockquote>
-              <figcaption><strong>{quotes.main.who}</strong><span>{quotes.main.role}</span><span>{quotes.main.prev}</span></figcaption>
+              <figcaption><SketchAvatar initials="TD" /><span className="who"><strong>{quotes.main.who}</strong><span>{quotes.main.role}</span><span>{quotes.main.prev}</span></span></figcaption>
             </figure>
             <figure className="quote small rv">
               <blockquote><p>“{quotes.second.q}”</p></blockquote>
-              <figcaption><strong>{quotes.second.who}</strong><span>{quotes.second.role}</span><span>{quotes.second.prev}</span></figcaption>
+              <figcaption><SketchAvatar initials="AK" /><span className="who"><strong>{quotes.second.who}</strong><span>{quotes.second.role}</span><span>{quotes.second.prev}</span></span></figcaption>
             </figure>
           </div>
         </section>

@@ -195,7 +195,20 @@ html:not(.js) .more-btn{display:none}
 .quote{margin:24px auto 0;max-width:980px}
 .quote blockquote{margin:0}
 .quote p{font-size:clamp(26px,3.3vw,44px);line-height:1.22;font-weight:600;letter-spacing:-.03em;margin:0}
-.quote figcaption{display:flex;flex-direction:column;gap:2px;margin-top:28px;font-size:15px;color:var(--mute)}
+.quote figcaption{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:28px;font-size:15px;color:var(--mute)}
+.quote figcaption .who{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.sk-av{width:76px;height:76px;flex:none}
+.quote.small .sk-av{width:56px;height:56px}
+.quote.small figcaption{gap:10px}
+.sk-av .wash{fill:color-mix(in srgb,var(--acc) 12%,var(--tile))}
+.sk-av .pt{fill:color-mix(in srgb,var(--acc) 35%,transparent)}
+.sk-av .pt-l{stroke:color-mix(in srgb,var(--acc) 30%,transparent);stroke-width:1.2}
+.sk-av .fill{fill:var(--tile)}
+.sk-av .ink{fill:none;stroke:var(--text);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sk-av .ink.thin{stroke-width:1.8}
+.sk-av .rim{fill:none;stroke:var(--text);stroke-width:1.6;opacity:.85}
+.sk-av .badge{fill:var(--acc);stroke:var(--bg);stroke-width:2.5}
+.sk-av .ini{font:700 9.5px var(--sans);fill:var(--acc-ink);letter-spacing:.02em}
 .quote figcaption strong{color:var(--text);font-size:17px;font-weight:600}
 .quote.small{max-width:720px;margin-top:clamp(64px,8vw,104px);padding-top:clamp(40px,5vw,56px);border-top:1px solid var(--line)}
 .quote.small p{font-size:clamp(17px,1.5vw,19px);line-height:1.6;font-weight:400;letter-spacing:0;color:var(--mute)}

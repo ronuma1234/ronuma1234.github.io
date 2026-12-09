@@ -32,7 +32,7 @@ export type Chapter = {
   points: string[]; // first 3 always shown, the rest behind "Show more"
   tags: string[];
   links?: { label: string; href: string }[];
-  caseStudy?: boolean;
+  approvalFlow?: boolean;
 };
 
 export const chapters: Chapter[] = [
@@ -135,19 +135,9 @@ export const chapters: Chapter[] = [
       "Designed a project cost-estimation solution that joined fragmented operational data into structured cost outputs for leadership's planning cycle.",
     ],
     tags: ["TypeScript", "Next.js", "PostgreSQL", "AWS Bedrock", "Python", "Gemini", "Jira", "Claude Code", "GitHub Copilot"],
-    caseStudy: true,
+    approvalFlow: true,
   },
 ];
-
-// Sanitised screenshots for the Checkout.com case study.
-// TODO: add images to public/case-study/ and list them here, e.g.
-//   { src: "/case-study/approvals.png", alt: "Approval workflow dashboard (sanitised)" }
-// While the list is empty the site shows a "Case study: coming soon" panel.
-export const caseStudy: { title: string; blurb: string; images: { src: string; alt: string }[] } = {
-  title: "Approval workflow product",
-  blurb: "Sanitised screenshots of the approval workflow and PDLC tooling, with the decisions behind them.",
-  images: [],
-};
 
 export const aiCatches = [
   {

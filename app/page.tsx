@@ -16,7 +16,7 @@ const art = {
 }[ART];
 import ApprovalFlow from "./ApprovalFlow";
 import MorePoints from "./MorePoints";
-import { profile, proof, chapters, caseStudy, aiCatches, skills, quotes, type Chapter } from "./data";
+import { profile, proof, chapters, aiCatches, skills, quotes, type Chapter } from "./data";
 
 const SHOWN = 3;
 const foundations = chapters[0];
@@ -27,35 +27,6 @@ function Chips({ items, label, accentFirst = false }: { items: string[]; label: 
     <ul className="chips" aria-label={label}>
       {items.map((t, i) => <li key={t} className={accentFirst && i === 0 ? "acc" : undefined}>{t}</li>)}
     </ul>
-  );
-}
-
-function CaseTile() {
-  // TODO: once sanitised screenshots exist, list them in caseStudy.images (app/data.ts).
-  if (caseStudy.images.length) {
-    return (
-      <figure className="case shots rv">
-        {caseStudy.images.map((im) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={im.src} src={im.src} alt={im.alt} loading="lazy" />
-        ))}
-        <figcaption>{caseStudy.title}. {caseStudy.blurb}</figcaption>
-      </figure>
-    );
-  }
-  return (
-    <aside className="case rv" aria-label="Case study coming soon">
-      <div className="case-copy">
-        <p className="eyebrow">Case study</p>
-        <h3>{caseStudy.title}.</h3>
-        <p className="soon">Coming soon.</p>
-        <p className="mute">{caseStudy.blurb}</p>
-      </div>
-      <div className="screen" aria-hidden="true">
-        <div className="bar"><i /><i /><i /></div>
-        <div className="ui"><b className="w40" /><b className="w70" /><div className="cards"><b /><b /><b /></div><b className="w90" /><b className="w60" /></div>
-      </div>
-    </aside>
   );
 }
 
@@ -72,8 +43,7 @@ function Feature({ c, alt }: { c: Chapter; alt: boolean }) {
         </dl>
         <MorePoints points={c.points} shown={SHOWN} />
         <Chips label="Tools and technologies" items={c.tags} />
-        {c.caseStudy && <ApprovalFlow />}
-        {c.caseStudy && <CaseTile />}
+        {c.approvalFlow && <ApprovalFlow />}
       </div>
     </section>
   );

@@ -60,7 +60,7 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:clamp(1
 .stage picture{display:block}
 .hero-photo{display:block;width:100%;height:auto;border-radius:clamp(18px,2.4vw,32px);box-shadow:0 30px 80px -30px rgba(0,0,0,.35)}
 .mini-photo{display:block;width:100%;height:100%;object-fit:cover}
-.hero-photo.is-sketch,.hero-photo.is-colour{border-radius:0;box-shadow:none;-webkit-mask-image:radial-gradient(ellipse 58% 60% at 52% 56%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 58% 60% at 52% 56%,#000 58%,transparent 100%)}
+.hero-photo.is-sketch{border-radius:0;box-shadow:none;-webkit-mask-image:radial-gradient(ellipse 58% 60% at 52% 56%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 58% 60% at 52% 56%,#000 58%,transparent 100%)}
 .mini:has(.is-sketch),.mini:has(.is-colour){background:#fff;box-shadow:inset 0 0 0 1px var(--line,rgba(0,0,0,.1))}
 :root[data-theme=dark] .is-sketch{filter:invert(1) hue-rotate(180deg)}
 :root[data-theme=dark] .mini:has(.is-sketch){background:#000}
@@ -195,5 +195,6 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:clamp(1
 :root[data-theme=dark] .stage::before{background:radial-gradient(ellipse at 50% 45%,#4a3326,#1c1c1e 60%,transparent 71%)}
 :root[data-theme=dark] .mini{background:#2c2c2e}
 
-:root[data-theme=dark] .hero-photo.is-colour{-webkit-mask-image:none;mask-image:none;border-radius:clamp(18px,2.4vw,32px)}
+.hero-photo.is-colour{width:min(100%,560px);margin:0 auto;border-radius:50%;box-shadow:0 40px 90px -40px rgba(0,0,0,.35)}
+:root[data-theme=dark] .hero-photo.is-colour{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 120px -30px rgba(240,138,75,.35)}
 :root[data-theme=dark] .mini:has(.is-colour){background:#fff}

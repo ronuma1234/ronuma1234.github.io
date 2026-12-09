@@ -202,6 +202,7 @@ html:not(.js) .more-btn{display:none}
 .quote.small figcaption{gap:10px}
 .sk-av .wash{fill:color-mix(in srgb,var(--acc) 12%,var(--tile))}
 .sk-av .pt{fill:color-mix(in srgb,var(--acc) 35%,transparent)}
+.sk-av .pt-r{fill:none;stroke:color-mix(in srgb,var(--acc) 32%,transparent);stroke-width:1}
 .sk-av .pt-l{stroke:color-mix(in srgb,var(--acc) 30%,transparent);stroke-width:1.2}
 .sk-av .fill{fill:var(--tile)}
 .sk-av .ink{fill:none;stroke:var(--text);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -210,7 +211,10 @@ html:not(.js) .more-btn{display:none}
 .sk-av .badge{fill:var(--acc);stroke:var(--bg);stroke-width:2.5}
 .sk-av .ini{font:700 9.5px var(--sans);fill:var(--acc-ink);letter-spacing:.02em}
 .quote figcaption strong{color:var(--text);font-size:17px;font-weight:600}
-.quote.small{max-width:720px;margin-top:clamp(64px,8vw,104px);padding-top:clamp(40px,5vw,56px);border-top:1px solid var(--line)}
+.quote-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(48px,6vw,72px);max-width:1080px;margin:clamp(64px,8vw,104px) auto 0;padding-top:clamp(40px,5vw,56px);border-top:1px solid var(--line)}
+.quote.small{max-width:720px;margin:0 auto;display:flex;flex-direction:column}
+.quote-pair{align-items:start}
+@media (min-width:900px){.quote-pair{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,5vw,72px)}}
 .quote.small p{font-size:clamp(17px,1.5vw,19px);line-height:1.6;font-weight:400;letter-spacing:0;color:var(--mute)}
 
 /* tech specs */

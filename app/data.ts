@@ -174,4 +174,10 @@ export const quotes = {
     role: "Data Analyst, Apple",
     prev: "Previously Data Analyst at TikTok",
   },
+  third: {
+    q: "Robert was absolutely fantastic to work with – blending deep subject matter expertise with a can do attitude and a warm presence. Really enjoyed working alongside him and am sure he'll go on to do great things.",
+    who: "Abi Dimmock",
+    role: "Strategy & Operations, Checkout.com",
+    prev: "CEO Office",
+  },
 };

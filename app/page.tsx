@@ -149,10 +149,14 @@ export default function Home() {
               <blockquote><p>“{quotes.main.q}”</p></blockquote>
               <figcaption><SketchAvatar initials="TD" /><span className="who"><strong>{quotes.main.who}</strong><span>{quotes.main.role}</span><span>{quotes.main.prev}</span></span></figcaption>
             </figure>
-            <figure className="quote small rv">
-              <blockquote><p>“{quotes.second.q}”</p></blockquote>
-              <figcaption><SketchAvatar initials="AK" /><span className="who"><strong>{quotes.second.who}</strong><span>{quotes.second.role}</span><span>{quotes.second.prev}</span></span></figcaption>
-            </figure>
+            <div className="quote-pair">
+              {([["third", "AD"], ["second", "AK"]] as const).map(([k, ini]) => (
+                <figure className="quote small rv" key={k}>
+                  <blockquote><p>“{quotes[k].q}”</p></blockquote>
+                  <figcaption><SketchAvatar initials={ini} /><span className="who"><strong>{quotes[k].who}</strong><span>{quotes[k].role}</span><span>{quotes[k].prev}</span></span></figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
 

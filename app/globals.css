@@ -227,9 +227,9 @@ html:not(.js) .more-btn{display:none}
 .people u{width:22px;height:22px;border-radius:50%;border:2px solid var(--bg);background:color-mix(in srgb,var(--text) 22%,var(--bg))}
 .people u+u{margin-left:-7px}
 .people u:last-child{background:color-mix(in srgb,var(--acc) 55%,var(--bg))}
-.flow-stat{display:flex;align-items:baseline;gap:clamp(14px,2vw,24px);margin-top:clamp(24px,3vw,36px);padding-top:clamp(20px,2.5vw,28px);border-top:1px solid var(--line)}
+.flow-stat{display:flex;align-items:center;gap:clamp(14px,2vw,24px);margin-top:clamp(24px,3vw,36px);padding-top:clamp(20px,2.5vw,28px);border-top:1px solid var(--line)}
 .flow-stat b{flex:none;font-size:clamp(44px,5vw,64px);font-weight:700;letter-spacing:-.04em;color:var(--acc-t);line-height:1}
-.flow-stat span{color:var(--mute);font-size:clamp(15px,1.3vw,17px);max-width:44ch}
+.flow-stat span{color:var(--mute);font-size:clamp(15px,1.3vw,17px);line-height:1.45;max-width:44ch}
 @media (prefers-reduced-motion:no-preference){
   .js .flow .chip{transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity 1.2s}
   .js .flow:not(.in) .chip{opacity:0;transform:translate(0,30px) rotate(0)}
@@ -249,5 +249,7 @@ html:not(.js) .more-btn{display:none}
   .chip.t3{top:42%;left:3%}
   .chip.t4{top:62%;right:0}
   .chip.t5{top:auto;bottom:0;left:0}
-  .flow-stat{flex-direction:column;gap:6px}
+  .flow-stat{gap:14px}
+  .flow-stat b{font-size:40px}
+  .flow-stat span{font-size:14px}
 }

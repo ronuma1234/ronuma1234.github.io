@@ -158,7 +158,6 @@ export default function Home() {
               {skills.map((s) => (
                 <div className="spec rv" key={s.h}><dt>{s.h}</dt><dd>{s.i.join(", ")}</dd></div>
               ))}
-              <div className="spec rv"><dt>Based in</dt><dd>{profile.location}</dd></div>
             </dl>
           </div>
         </section>

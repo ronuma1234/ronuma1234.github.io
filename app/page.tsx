@@ -169,8 +169,8 @@ export default function Home() {
           <div className="wrap">
             <div className="mini">
               <picture>
-                <source srcSet={`${BP}/${art.avatar}.webp`} type="image/webp" />
-                <img className={`mini-photo is-${ART}`} src={`${BP}/${art.avatar}.jpg`} width={400} height={400} loading="lazy" alt={art.avatarAlt} />
+                <source srcSet={`${BP}/robert-portrait.webp`} type="image/webp" />
+                <img className="mini-photo" src={`${BP}/robert-portrait.jpg`} width={480} height={480} loading="lazy" alt="Robert Onuma in a light suit and dark-framed glasses" />
               </picture>
             </div>
             <h2 id="next-h">Available {profile.available}.</h2>

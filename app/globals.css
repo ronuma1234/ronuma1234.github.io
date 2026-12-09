@@ -54,8 +54,8 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:clamp(1
 .hero h1{font-size:clamp(60px,11vw,150px);line-height:.98;letter-spacing:-.05em;font-weight:800}
 .tagline{font-size:clamp(26px,3.6vw,48px);font-weight:600;letter-spacing:-.03em;line-height:1.12;margin:14px auto 0;max-width:22ch}
 .hero .intro{font-size:clamp(17px,1.5vw,21px);color:var(--mute);max-width:34em;margin:22px auto 30px}
-.stage{position:relative;max-width:620px;margin:clamp(40px,6vw,72px) auto 0}
-.stage::before{content:"";position:absolute;left:50%;top:6%;width:96%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--acc) 16%,var(--bg2)),var(--bg2) 62%,transparent 71%);z-index:-1}
+.stage{position:relative;max-width:980px;margin:clamp(40px,6vw,72px) auto 0}
+.stage::before{content:"";position:absolute;left:50%;top:-4%;width:100%;aspect-ratio:2.1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--acc) 16%,var(--bg2)),var(--bg2) 62%,transparent 71%);z-index:-1}
 .hero-art{display:block;width:100%;height:auto}
 
 /* highlights */
@@ -185,5 +185,5 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:clamp(1
   .spec{grid-template-columns:minmax(0,1fr);gap:6px}
   .foot{flex-direction:column}
 }
-:root[data-theme=dark] .stage::before{background:radial-gradient(circle at 50% 40%,#4a3326,#1c1c1e 60%,transparent 71%)}
+:root[data-theme=dark] .stage::before{background:radial-gradient(ellipse at 50% 45%,#4a3326,#1c1c1e 60%,transparent 71%)}
 :root[data-theme=dark] .mini{background:#2c2c2e}

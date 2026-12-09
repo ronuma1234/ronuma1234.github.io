@@ -1,7 +1,7 @@
 import CopyEmail from "./CopyEmail";
 import Motion from "./Motion";
 import ThemeToggle from "./ThemeToggle";
-import Portrait from "./Portrait";
+import Portrait, { HeroScene } from "./Portrait";
 import { profile, proof, chapters, caseStudy, aiCatches, skills, quotes, type Chapter } from "./data";
 
 const SHOWN = 3;
@@ -95,7 +95,7 @@ export default function Home() {
             <a className="link" href={profile.github}>GitHub <span aria-hidden="true">›</span></a>
             <a className="link" href={profile.linkedin}>LinkedIn <span aria-hidden="true">›</span></a>
           </div>
-          <div className="stage"><Portrait className="hero-art" /></div>
+          <div className="stage"><HeroScene className="hero-art" /></div>
         </header>
 
         <section className="highlights" id="highlights" aria-labelledby="hl-h">

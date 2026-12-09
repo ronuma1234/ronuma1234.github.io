@@ -1,172 +1,201 @@
 import CopyEmail from "./CopyEmail";
-import { profile, figures, timeline, jobs, skills, education, quotes } from "./data";
+import Motion from "./Motion";
+import ThemeToggle from "./ThemeToggle";
+import { profile, proof, chapters, caseStudy, aiCatches, skills, quotes, type Chapter } from "./data";
 
-const START = 2020, END = 2027, SPAN = END - START;
-const pos = (y: number, m: number) => ((y + (m - 1) / 12 - START) / SPAN) * 100;
-const linkedinShort = profile.linkedin.replace("https://www.", "");
-const githubShort = profile.github.replace("https://", "");
+const SHOWN = 3;
 
-function Timeline() {
-  const years = [2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027];
+function CaseStudy() {
+  // TODO: once sanitised screenshots exist, list them in caseStudy.images (app/data.ts).
+  if (caseStudy.images.length) {
+    return (
+      <figure className="case shots">
+        {caseStudy.images.map((im) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={im.src} src={im.src} alt={im.alt} loading="lazy" />
+        ))}
+        <figcaption>{caseStudy.title}: {caseStudy.blurb}</figcaption>
+      </figure>
+    );
+  }
   return (
-    <div className="tl" role="img" aria-label="Timeline: BSc Computer Science Oct 2020 to Jun 2023, MSc Advanced Software Engineering Sep 2023 to Sep 2024, MSc Computational Finance Sep 2024 to Sep 2025, Captify Jan to Sep 2025, Foresight Group Oct 2025 to Feb 2026, Checkout.com Apr 2026 to present.">
-      <div className="row">
-        <div className="who" />
-        <div className="axis">
-          {years.map((y) => (
-            <span key={y} style={{ left: `${pos(y, 1)}%` }}>{y === 2027 ? "" : y}</span>
-          ))}
+    <div className="case soon" role="note" aria-label="Case study coming soon">
+      <div className="chrome" aria-hidden="true"><i /><i /><i /><span>approval-workflow · sanitised preview</span></div>
+      <div className="skel" aria-hidden="true">
+        <div className="side"><b /><b /><b /><b /></div>
+        <div className="body">
+          <b className="w60" /><b className="w90" />
+          <div className="cards"><b /><b /><b /></div>
+          <b className="w80" /><b className="w40" />
         </div>
       </div>
-      {timeline.map((r, i) => {
-        const l = pos(...r.a);
-        const w = pos(r.b[0], r.b[1] + 1) - l;
-        return (
-          <div className="row" key={r.n}>
-            <div className="who">{r.n}<em>{r.s}</em></div>
-            <div className="track">
-              <i className={r.k} style={{ left: `${l}%`, width: `${w}%`, animationDelay: `${i * 0.08}s` }} />
-            </div>
-          </div>
-        );
-      })}
-      <div className="key">
-        <span><i style={{ background: "var(--slate)" }} />Study</span>
-        <span><i style={{ background: "var(--red)" }} />Work</span>
+      <div className="tag-soon">
+        <span className="mono">Case study · coming soon</span>
+        <strong>{caseStudy.title}</strong>
+        <span>{caseStudy.blurb}</span>
       </div>
     </div>
+  );
+}
+
+function ChapterBlock({ c }: { c: Chapter }) {
+  const shown = c.points.slice(0, SHOWN), more = c.points.slice(SHOWN);
+  return (
+    <article className="ch" id={c.id} aria-labelledby={`${c.id}-t`}>
+      <div className="num" aria-hidden="true"><span>{c.n}</span></div>
+      <div className="ch-body">
+        <p className="mono meta rv">
+          <span>Ch.{c.n}</span> {c.where} <span className="sep">/</span> {c.role} <span className="sep">/</span> {c.when}
+        </p>
+        <h3 id={`${c.id}-t`} className="rv">{c.title}</h3>
+        <p className="lead rv">{c.lead}</p>
+
+        <div className="scope rv" aria-label={`Scope: ${c.scope}`}>
+          <span className="mono">Scope</span>
+          <div className="bar"><i style={{ ["--w" as string]: `${c.scale}%` }} /></div>
+          <span className="scope-t">{c.scope}</span>
+        </div>
+
+        <dl className="stats rv">
+          {c.stats.map((s) => (
+            <div key={s.t}><dt>{s.v}</dt><dd>{s.t}</dd></div>
+          ))}
+        </dl>
+
+        <ul className="pts rv">{shown.map((p) => <li key={p}>{p}</li>)}</ul>
+        {more.length > 0 && (
+          <details className="more">
+            <summary><span className="o">Show {more.length} more</span><span className="c">Show less</span></summary>
+            <ul className="pts">{more.map((p) => <li key={p}>{p}</li>)}</ul>
+          </details>
+        )}
+
+        <div className="tags">{c.tags.map((t) => <span key={t}>{t}</span>)}</div>
+        {c.links && (
+          <div className="btns small">
+            {c.links.map((l) => <a key={l.href} className="btn ghost" href={l.href}>{l.label} <span aria-hidden="true">↗</span></a>)}
+          </div>
+        )}
+        {c.caseStudy && <CaseStudy />}
+      </div>
+    </article>
   );
 }
 
 export default function Home() {
   return (
     <>
+      <a className="skip" href="#log">Skip to the story</a>
       <nav aria-label="Sections">
-        <div className="wrap">
-          <a className="tab" href="#top">RO</a>
-          <div className="links">
-            <a href="#impact">Impact</a><a href="#work">Experience</a><a href="#project">Project</a>
-            <a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
-          </div>
+        <a className="brand" href="#top">Robert Onuma<i aria-hidden="true">.</i></a>
+        <div className="links">
+          <a href="#log">Story</a><a href="#ai">AI</a><a href="#proof">Proof</a>
+          <a href="#skills">Toolkit</a><a href="#next">Contact</a>
         </div>
+        <ThemeToggle />
       </nav>
 
-      <header className="band hero" id="top"><div className="wrap">
-        <h1>{profile.name}</h1>
-        <p className="role">AI Engineer <span>·</span> AI Product Engineer at Checkout.com <span>·</span> London</p>
-        <div className="hgrid">
-          <div className="intro">
-            <p>I build the AI tools and automations that let operations teams run themselves: approval workflows, AI-powered intake and planning, and data pipelines that replace manual work and outside vendors.</p>
-            <p>Right now I&apos;m an AI Product Engineer (contract) at Checkout.com, shipping full-stack products in TypeScript, Next.js, PostgreSQL and AWS Bedrock. Before that I was the founding data analyst at Foresight Group and a junior insights analyst at Captify. I hold a first-class BSc in Computer Science and two MScs from King&apos;s College London, in Advanced Software Engineering and Computational Finance.</p>
+      <main>
+        <header className="hero" id="top">
+          <div className="grid-bg" aria-hidden="true" />
+          <p className="mono eyebrow"><span className="dot" aria-hidden="true" />Available from {profile.available} · permanent or contract</p>
+          <h1>I fix what others <em className="mark">miss<svg viewBox="0 0 220 70" preserveAspectRatio="none" aria-hidden="true"><path d="M8 40c30-30 150-36 196-14 14 7 10 22-20 27-50 9-150 8-170-6-12-9 6-22 40-26" /></svg></em>.</h1>
+          <div className="btns">
+            <a className="btn" href={`mailto:${profile.email}`}>Email me</a>
+            <a className="btn ghost" href={profile.github}>GitHub <span aria-hidden="true">↗</span></a>
+            <a className="btn ghost" href={profile.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
           </div>
-          <aside className="contact" aria-label="Contact details">
-            <dl>
-              <dt>Email</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd>
-              <dt>LinkedIn</dt><dd><a href={profile.linkedin}>{linkedinShort}</a></dd>
-              <dt>GitHub</dt><dd><a href={profile.github}>{githubShort}</a></dd>
-              <dt>Based in</dt><dd>{profile.location}</dd>
-              <dt>Looking for</dt><dd>{profile.lookingFor}</dd>
-            </dl>
-            <CopyEmail email={profile.email} linkedin={profile.linkedin} github={profile.github} />
-          </aside>
-        </div>
-      </div></header>
+          <p className="intro">
+            I&apos;m an AI product engineer working between product management and software engineering, building AI that pays back in money and time.
+            Every fix so far has earned me a bigger problem: from one team&apos;s sales decks to an approval product used by the C&#8209;suite.
+          </p>
+        </header>
 
-      <section className="band figs" id="impact"><div className="wrap">
-        <h2>What the work changed</h2>
-        <p className="lede">Results from the last two years, as measured by the teams I built for.</p>
-        <div className="fgrid">
-          {figures.map((f) => (
-            <div className="f" key={f.v + f.c}><b>{f.v}</b><span>{f.t}</span><small>{f.c}</small></div>
+        <section className="proof-strip" aria-label="Headline results">
+          {proof.map((p) => (
+            <div className="pf" key={p.label}>
+              {p.text
+                ? <b className={p.text.length > 6 ? "long" : undefined}>{p.text}</b>
+                : <b data-to={p.to} data-pre={p.pre} data-suf={p.suf}>{(p.pre || "") + p.to + (p.suf || "")}</b>}
+              <span>{p.label}</span>
+              <small className="mono">{p.from}</small>
+            </div>
           ))}
-        </div>
-      </div></section>
+        </section>
 
-      <section className="band" id="work"><div className="wrap">
-        <h2>Experience</h2>
-        <p className="lede">Study and work since 2020, drawn to scale. The two overlap in 2025, when I joined Captify while finishing my second MSc.</p>
-        <Timeline />
-        {jobs.map((j) => (
-          <article className="job-card" key={j.o}>
-            <div className="meta">
-              <h3>{j.r}</h3><strong>{j.o}</strong>{j.d} · {j.p}{j.x && <><br />{j.x}</>}
-            </div>
-            <div>
-              <ul>{j.b.map((x) => <li key={x}>{x}</li>)}</ul>
-              <div className="tags">{j.t.map((x) => <span key={x}>{x}</span>)}</div>
-            </div>
-          </article>
-        ))}
-      </div></section>
-
-      <section className="band alt" id="project"><div className="wrap">
-        <div className="proj">
-          <div>
-            <h2>SustainabilityCoin (STC)</h2>
-            <p className="lede" style={{ marginBottom: 16 }}>My top academic project: a cryptocurrency that rewards people for sustainable activity.</p>
-            <p>STC rewards users for taking part in activities linked to the 17 UN Sustainable Development Goals, and lets them pay others for sustainable activities that benefit them. The token is an ERC20 smart contract written in Solidity, with restrictions on how transfers can be made, and the app on top of it is built with Python and React.</p>
-            <p>I tested the prototype in a randomised controlled trial with 50 people from a range of backgrounds, all with a basic understanding of cryptocurrency.</p>
-            <div className="tags">{["Python", "Solidity", "TypeScript", "JavaScript", "React.js", "HTML", "CSS"].map((t) => <span key={t}>{t}</span>)}</div>
-            <div className="btns" style={{ marginTop: 20 }}>
-              <a className="btn" href={`${profile.github}/SustainabilityCoin`}>Code on GitHub</a>
-              <a className="btn ghost" href="https://youtu.be/yi7GJrkSM_I">Watch the demo</a>
-            </div>
+        <section className="log" id="log" aria-labelledby="log-h">
+          <div className="sec-head">
+            <p className="mono kicker">Mission log</p>
+            <h2 id="log-h">Four chapters. Each fix earned a bigger problem.</h2>
           </div>
-          <div className="stats" aria-label="Trial results">
-            <div className="stat"><b>50</b><div>participants in a randomised controlled trial</div></div>
-            <div className="stat"><b>96%</b><div>supported launching the app<div className="meter"><i style={{ width: "96%" }} /></div></div></div>
-            <div className="stat"><b>88%</b><div>said they&apos;d be more likely to do sustainable activities through it<div className="meter"><i style={{ width: "88%" }} /></div></div></div>
+          <div className="chs">
+            <div className="rail" aria-hidden="true"><i /></div>
+            {chapters.map((c) => <ChapterBlock key={c.id} c={c} />)}
           </div>
-        </div>
-      </div></section>
+        </section>
 
-      <section className="band" id="words"><div className="wrap">
-        <h2>What colleagues say</h2>
-        <p className="lede">Two recommendations from people I&apos;ve worked with.</p>
-        <div className="quotes">
-          {quotes.map((q) => (
-            <blockquote key={q.who}>
-              <p>“{q.q}”</p>
-              <footer><strong>{q.who}</strong>, {q.role}</footer>
-            </blockquote>
-          ))}
-        </div>
-      </div></section>
+        <section className="ai" id="ai" aria-labelledby="ai-h">
+          <div className="sec-head">
+            <p className="mono kicker">How I work with AI</p>
+            <h2 id="ai-h">AI builds fast. <em>I make sure it builds the right thing.</em></h2>
+            <p className="sub">When AI agents plan a feature, they often invent a domain that works today but breaks the language the business already speaks. I review every plan and change against domain-driven design, and correct it before it ships.</p>
+          </div>
+          <div className="diffs">
+            {aiCatches.map((d) => (
+              <figure className="diff rv" key={d.ai}>
+                <figcaption className="mono">{d.file}</figcaption>
+                <pre><code>
+                  <span className="del"><b>−</b> {d.ai}<em>AI&apos;s plan</em></span>
+                  <span className="add"><b>+</b> {d.me}<em>my review</em></span>
+                </code></pre>
+                <p>{d.why}</p>
+              </figure>
+            ))}
+          </div>
+        </section>
 
-      <section className="band alt" id="skills"><div className="wrap">
-        <h2>Skills</h2>
-        <p className="lede">What I use day to day, grouped by the kind of problem it solves.</p>
-        <div className="skills">
-          {skills.map((s) => (
-            <div className="sk" key={s.h}>
-              <h3>{s.h}</h3>
-              <div className="tags" style={{ marginTop: 0 }}>{s.i.map((x) => <span key={x}>{x}</span>)}</div>
-            </div>
-          ))}
-        </div>
-      </div></section>
+        <section className="proof" id="proof" aria-labelledby="proof-h">
+          <h2 id="proof-h" className="mono kicker">What people say</h2>
+          <blockquote className="big rv">
+            <p>{quotes.main.q}</p>
+            <footer><strong>{quotes.main.who}</strong><span>{quotes.main.role}</span><span>{quotes.main.prev}</span></footer>
+          </blockquote>
+          <blockquote className="quote2 rv">
+            <p>{quotes.second.q}</p>
+            <footer><strong>{quotes.second.who}</strong><span>{quotes.second.role} · {quotes.second.prev}</span></footer>
+          </blockquote>
+        </section>
 
-      <section className="band" id="education"><div className="wrap">
-        <h2>Education</h2>
-        <p className="lede">Computer science first, then software engineering, then finance.</p>
-        <div className="edu-list">
-          {education.map((e) => (
-            <div className="ed" key={e.h}><h3>{e.h}</h3><p>{e.s}</p><p>{e.d} · <span className="res">{e.r}</span></p></div>
-          ))}
-        </div>
-        <p className="interests">Outside work: sudoku, karaoke, and reading, especially about game theory.</p>
-      </div></section>
+        <section className="skills" id="skills" aria-labelledby="skills-h">
+          <div className="sec-head">
+            <p className="mono kicker">Toolkit</p>
+            <h2 id="skills-h">What I build with.</h2>
+          </div>
+          <div className="sk-grid">
+            {skills.map((s) => (
+              <div className="sk rv" key={s.h}>
+                <h3 className="mono">{s.h}</h3>
+                <ul>{s.i.map((x) => <li key={x}>{x}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </section>
 
-      <footer className="band end" id="contact"><div className="wrap">
-        <h2>Hiring for AI engineering? Let&apos;s talk.</h2>
-        <p style={{ maxWidth: "60ch", marginBottom: 22 }}>The quickest way to reach me is by email: {profile.email}. I&apos;m based in London.</p>
-        <div className="btns">
-          <a className="btn" href={`mailto:${profile.email}`}>Email me</a>
-          <a className="btn ghost" href={profile.linkedin}>LinkedIn</a>
-          <a className="btn ghost" href={profile.github}>GitHub</a>
-        </div>
-        <p className="fine">© 2026 {profile.name}</p>
-      </div></footer>
+        <section className="next" id="next" aria-labelledby="next-h">
+          <p className="mono kicker">Ch.05 · What&apos;s next</p>
+          <h2 id="next-h">The space between product and engineering, <em>boosted by AI.</em></h2>
+          <p className="sub">Available from {profile.available}, permanent or contract, based in {profile.location}. If you have a problem others keep missing, I&apos;d like to hear about it.</p>
+          <div className="btns">
+            <a className="btn accent" href={`mailto:${profile.email}`}>Email me</a>
+            <CopyEmail email={profile.email} />
+            <a className="btn ghost" href={profile.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
+            <a className="btn ghost" href={profile.github}>GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <p className="mono addr">{profile.email}</p>
+          <p className="fine">Off the clock: sudoku, karaoke, and reading about game theory. © 2026 {profile.name}</p>
+        </section>
+      </main>
+      <Motion />
     </>
   );
 }

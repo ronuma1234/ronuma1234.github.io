@@ -1,92 +1,187 @@
-// All site content lives here, so updating the CV means editing one file.
+// All site content lives here, so updating the story means editing one file.
 
 export const profile = {
   name: "Robert Onuma",
   email: "ronuma1234@gmail.com",
   linkedin: "https://www.linkedin.com/in/robert-onuma-ab85a61ba",
   github: "https://github.com/ronuma1234",
-  location: "Canary Wharf, London, UK",
-  lookingFor: "AI engineering and AI product engineering roles",
+  location: "London, UK",
+  available: "January 2027",
 };
 
-export const figures = [
-  { v: "£20k", t: "saved per month by replacing an external vendor with an ETL pipeline I built", c: "Foresight Group" },
-  { v: "92%", t: "less time to produce sales collateral, using Flashdocs and Gemini", c: "Captify" },
-  { v: "75%", t: "fewer at-risk deliverables (12 to 3), and off-track ones cut from 4 to 0", c: "Checkout.com" },
-  { v: "100%", t: "tracking coverage of eligible strategic initiatives by Q3", c: "Checkout.com" },
-  { v: "50%+", t: "lighter workload for the insights team with self-serve templates", c: "Captify" },
-  { v: "30%+", t: "faster employee onboarding with Copilot Studio AI agents", c: "Foresight Group" },
+// Hero proof strip. `to` is the number the counter animates to; `text` is shown as-is (no count-up).
+export type Proof = { to?: number; pre?: string; suf?: string; text?: string; label: string; from: string };
+export const proof: Proof[] = [
+  { to: 20, pre: "£", suf: "k", label: "saved every month by replacing an outside vendor", from: "Foresight Group" },
+  { to: 92, suf: "%", label: "faster sales decks: a full work day down to minutes", from: "Captify" },
+  { text: "4→0", label: "off-track deliverables across three strategic launches", from: "Checkout.com" },
+  { text: "Analyst → AI Product Engineer", label: "the role my first months of work led to", from: "Checkout.com" },
 ];
 
-export type TimelineRow = { n: string; s: string; a: [number, number]; b: [number, number]; k: "edu" | "job" | "now" };
+export type Chapter = {
+  id: string;
+  n: string;
+  where: string;
+  role: string;
+  when: string;
+  title: string;
+  lead: string;
+  scope: string;
+  scale: number; // 0–100, how big the problem got
+  stats: { v: string; t: string }[];
+  points: string[]; // first 3 always shown, the rest behind "Show more"
+  tags: string[];
+  links?: { label: string; href: string }[];
+  caseStudy?: boolean;
+};
 
-export const timeline: TimelineRow[] = [
-  { n: "BSc Computer Science", s: "Liverpool", a: [2020, 10], b: [2023, 6], k: "edu" },
-  { n: "MSc Adv. Software Eng.", s: "King's College London", a: [2023, 9], b: [2024, 9], k: "edu" },
-  { n: "MSc Computational Finance", s: "King's College London", a: [2024, 9], b: [2025, 9], k: "edu" },
-  { n: "Captify", s: "Junior Insights Analyst", a: [2025, 1], b: [2025, 9], k: "job" },
-  { n: "Foresight Group", s: "Founding Data Analyst", a: [2025, 10], b: [2026, 2], k: "job" },
-  { n: "Checkout.com", s: "AI Product Engineer", a: [2026, 4], b: [2026, 12], k: "now" },
-];
-
-export const jobs = [
+export const chapters: Chapter[] = [
   {
-    r: "AI Product Engineer", o: "Checkout.com (contract)", d: "Apr 2026 – present", p: "London",
-    x: "Previously Portfolio Data and Automation Analyst",
-    b: [
-      "Built and shipped an organisation-wide approval workflow product in TypeScript, Next.js, PostgreSQL and AWS (Bedrock and an internal AI sandbox), using Claude Code and GitHub Copilot to speed up full-stack development. It turned cross-functional requirements into automated approval workflows and structured data pipelines, reached 100% tracking coverage of eligible strategic initiatives by Q3, and gave leadership a clear view of bottlenecks.",
-      "Built AI-powered intake and workflow automation across two major product pillars with Python and Gemini, automating impact assessments, request classification, prioritisation and Jira-based planning. The result was one of the organisation's highest-ranked intake processes in Q2.",
-      "Designed a data-driven project cost estimator that joined fragmented operational datasets, applied transformation and estimation logic, and produced structured cost outputs for product leadership's resource allocation during a company-wide planning cycle.",
-      "Automated the product development lifecycle end to end with Python and Gemini, connecting delivery workflows, status tracking and risk monitoring for the launch of three strategic initiatives. Between Q2 and Q3, off-track deliverables fell from 4 to 0 and at-risk deliverables from 12 to 3.",
+    id: "foundations",
+    n: "01",
+    where: "Liverpool · King's College London",
+    role: "BSc Computer Science · two MScs",
+    when: "2020 – 2025",
+    title: "Learn the machine. Then learn the money.",
+    lead:
+      "A first-class BSc in Computer Science, then two deliberate MScs at King's: Advanced Software Engineering, then Computational Finance. The aim was an engineer who speaks finance.",
+    scope: "A 50-person trial",
+    scale: 22,
+    stats: [
+      { v: "First", t: "BSc Computer Science, University of Liverpool (2020–23)" },
+      { v: "96%", t: "of trial participants backed launching SustainabilityCoin" },
+      { v: "88%", t: "said they'd be more likely to act sustainably with it" },
     ],
-    t: ["TypeScript", "Next.js", "PostgreSQL", "AWS Bedrock", "Python", "Gemini", "Jira", "Claude Code", "GitHub Copilot"],
+    points: [
+      "MSc Advanced Software Engineering, King's College London (Merit, 2023–24), followed by MSc Computational Finance, King's College London (Merit, 2024–25).",
+      "Built SustainabilityCoin, an ERC20 token in Solidity that rewards activity tied to the UN Sustainable Development Goals, with a Python and React app on top.",
+      "Didn't stop at building it: tested the prototype in a randomised controlled trial with 50 people.",
+    ],
+    tags: ["Solidity", "Python", "React", "TypeScript", "Software engineering", "Quant finance"],
+    links: [
+      { label: "SustainabilityCoin on GitHub", href: "https://github.com/ronuma1234/SustainabilityCoin" },
+      { label: "Watch the demo", href: "https://youtu.be/yi7GJrkSM_I" },
+    ],
   },
   {
-    r: "Founding Data Analyst", o: "Foresight Group", d: "Oct 2025 – Feb 2026", p: "London",
-    b: [
-      "Spotted inefficiencies in the Retail Investor Relations team's data transfers and built an ETL pipeline in Python, YAML and SQL to move data between Salesforce CRM and eFront, removing the need for an external vendor and saving £20,000 a month.",
-      "Deployed AI agents for Private Equity and Investor Relations with Copilot Studio, automating startup and SME assessments and speeding up employee onboarding by over 30%.",
+    id: "captify",
+    n: "02",
+    where: "Captify",
+    role: "Junior Insights Analyst",
+    when: "Jan – Sep 2025",
+    title: "Nobody asked.",
+    lead:
+      "Sales decks took about a full work day each. Nobody asked me to fix it. I built a tool on the Flashdocs API and Gemini that brought it down to a few minutes, while finishing my second MSc.",
+    scope: "Sales and insights teams",
+    scale: 45,
+    stats: [
+      { v: "92%", t: "faster sales collateral: a work day down to minutes" },
+      { v: "50%+", t: "lighter workload for the insights team" },
+      { v: "~100%", t: "compute cost cut on Geo Region analysis" },
+    ],
+    points: [
+      "Built the Flashdocs + Gemini collateral tool with product design and engineering. Sales output rose significantly.",
+      "Built the company's first computationally efficient Geo Region analysis template in Tableau, cutting its compute cost by nearly 100%.",
+      "Delivered self-serve insight templates for Sales and Customer Success (PySpark SQL, Python), cutting the insights team's workload by over 50%.",
+      "Worked across Product, Engineering, Sales and Marketing on delivery and efficiency using AWS, Databricks, Python and SQL.",
+    ],
+    tags: ["Gemini API", "Flashdocs API", "AWS", "Databricks", "PySpark", "SQL", "Tableau"],
+  },
+  {
+    id: "foresight",
+    n: "03",
+    where: "Foresight Group",
+    role: "Founding Data Analyst",
+    when: "Oct 2025 – Feb 2026",
+    title: "The £20k-a-month leak.",
+    lead:
+      "Investor data between Salesforce and eFront ran through an outside vendor at £20,000 a month. I spotted it, pitched the replacement, and built the ETL pipeline that made the vendor unnecessary.",
+    scope: "Investor relations and fund administration",
+    scale: 68,
+    stats: [
+      { v: "£20k", t: "saved per month: in-house ETL replaced the vendor" },
+      { v: "£3k", t: "saved per month on commissions reporting" },
+      { v: "30%+", t: "faster onboarding with Copilot Studio AI agents" },
+    ],
+    points: [
+      "Built the Salesforce CRM ↔ eFront ETL pipeline in Python, YAML and SQL.",
+      "Prevented a client-facing pipeline failure by correcting and importing 300+ investor and adviser records into the Investor Portal.",
+      "Added source-level data quality checks and automated reconciliation, cutting investor-account errors before allotment by 23%.",
+      "Deployed Copilot Studio AI agents for Private Equity and Investor Relations, automating startup and SME assessments and speeding up onboarding by over 30%.",
       "Owned a fund administration project for a unique financial product, saving £3,000 a month on an external commissions reporting system.",
-      "Prevented a client-facing pipeline failure by correcting and importing over 300 investor and adviser records into the Investor Portal.",
-      "Automated investor account reconciliation and added data quality checks at the source with VBA and Excel, cutting error rates in investor accounts before allotment by 23%.",
     ],
-    t: ["Python", "SQL", "YAML", "Salesforce", "eFront", "Copilot Studio", "VBA", "Excel"],
+    tags: ["Python", "SQL", "YAML", "Salesforce", "eFront", "Copilot Studio", "VBA"],
   },
   {
-    r: "Junior Insights Analyst", o: "Captify Technologies", d: "Jan 2025 – Sep 2025", p: "London",
-    b: [
-      "Led a tool that joined the Flashdocs API with the Gemini LLM API, working closely with product design and engineering, to automate sales collateral. Production time fell by 92% and sales output rose significantly.",
-      "Worked with Product, Engineering, Sales and Marketing to improve operational efficiency and project delivery using AWS, Databricks, Python and SQL.",
-      "Delivered insight templates for Sales and Customer Success, using SQL through PySpark for data retrieval and Python for visualisation, cutting the insights team's workload by over 50%.",
-      "Built the company's first computationally efficient Geo Region analysis template in Tableau, cutting its computation cost by nearly 100%.",
+    id: "checkout",
+    n: "04",
+    where: "Checkout.com",
+    role: "AI Product Engineer (contract)",
+    when: "Apr 2026 – present",
+    title: "Hired as an analyst. Shipping as an engineer.",
+    lead:
+      "I joined as Portfolio Data & Automation Analyst and learned the Atlassian ecosystem and its APIs before day one, so I delivered from the first week. That work led to the AI Product Engineer role.",
+    scope: "Organisation-wide, up to the C-suite",
+    scale: 100,
+    stats: [
+      { v: "100%", t: "tracking coverage of eligible strategic initiatives by Q3" },
+      { v: "4→0", t: "off-track deliverables; at-risk 12→3, across three launches" },
+      { v: "Top", t: "ranked among the highest intake processes by leadership in Q2" },
     ],
-    t: ["Gemini API", "Flashdocs API", "AWS", "Databricks", "PySpark", "SQL", "Python", "Tableau"],
+    points: [
+      "Built an organisation-wide approval workflow product in TypeScript, Next.js, PostgreSQL and AWS Bedrock, used by senior leaders and the C-suite.",
+      "Built AI intake automation in Python and Gemini (impact assessment, classification, prioritisation, Jira planning), ranked among the highest intake processes by leadership in Q2.",
+      "Built PDLC automation tooling that gave the team the visibility to take off-track deliverables from 4 to 0 and at-risk from 12 to 3 across three strategic launches.",
+      "Designed a project cost-estimation solution that joined fragmented operational data into structured cost outputs for leadership's planning cycle.",
+    ],
+    tags: ["TypeScript", "Next.js", "PostgreSQL", "AWS Bedrock", "Python", "Gemini", "Jira", "Claude Code", "GitHub Copilot"],
+    caseStudy: true,
   },
-] as { r: string; o: string; d: string; p: string; x?: string; b: string[]; t: string[] }[];
+];
+
+// Sanitised screenshots for the Checkout.com case study.
+// TODO: add images to public/case-study/ and list them here, e.g.
+//   { src: "/case-study/approvals.png", alt: "Approval workflow dashboard (sanitised)" }
+// While the list is empty the site shows a "Case study: coming soon" panel.
+export const caseStudy: { title: string; blurb: string; images: { src: string; alt: string }[] } = {
+  title: "Approval workflow product",
+  blurb: "Sanitised screenshots of the approval workflow and PDLC tooling, with the decisions behind them.",
+  images: [],
+};
+
+export const aiCatches = [
+  {
+    file: "plan: new planning feature",
+    ai: "domains/planning-org/",
+    me: "domains/org-structure/",
+    why: "The domain already exists. A second name for it splits the ubiquitous language.",
+  },
+  {
+    file: "plan: approval requests",
+    ai: "pointOfContact.requestApproval()",
+    me: "approval.request()",
+    why: "Approvals have a designated domain. Business logic belongs where the business would look for it.",
+  },
+];
 
 export const skills = [
-  { h: "AI and automation", i: ["Artificial intelligence", "Agentic automation", "AI orchestration", "AI software development lifecycle", "Claude Code", "Machine learning"] },
-  { h: "Software engineering", i: ["Python", "TypeScript", "Next.js", "SQL", "Domain-driven design", "Test-driven development", "Software measurement and testing"] },
-  { h: "Data and analysis", i: ["Big data", "Statistics", "Microsoft Excel", "Google Sheets"] },
-  { h: "Communication", i: ["Presentation", "Microsoft PowerPoint", "Google Slides", "Communication", "Teamwork"] },
-  { h: "How I work", i: ["Strategic and tactical thinking", "Problem solving", "Critical thinking", "Detail-oriented", "Quick learner", "Adaptable", "Innovation"] },
+  { h: "AI & automation", i: ["Agentic automation", "AI orchestration", "LLM APIs (Gemini, Bedrock)", "Copilot Studio", "Claude Code", "GitHub Copilot", "Machine learning"] },
+  { h: "Engineering", i: ["TypeScript", "Next.js", "Python", "SQL", "PostgreSQL", "Domain-driven design", "Test-driven development"] },
+  { h: "Data & finance", i: ["ETL pipelines", "PySpark", "Databricks", "Tableau", "Statistics", "Computational finance"] },
+  { h: "Platforms", i: ["AWS", "Jira & Atlassian APIs", "Salesforce", "eFront", "Excel & VBA"] },
 ];
 
-export const education = [
-  { h: "MSc Computational Finance", s: "King's College London", d: "Sep 2024 – Sep 2025", r: "Merit" },
-  { h: "MSc Advanced Software Engineering", s: "King's College London", d: "Sep 2023 – Sep 2024", r: "Merit" },
-  { h: "BSc Computer Science", s: "University of Liverpool", d: "Oct 2020 – Jun 2023", r: "First class" },
-];
-
-export const quotes = [
-  {
+export const quotes = {
+  main: {
     q: "Robert was a very strong member of our team, he always gave it his all, with great attitude to learn and adapt even though we threw many different challenges at him. He's a great person to work with and will achieve great things in his career.",
     who: "Thomas Dobereiner",
-    role: "Head of Strategy & Operations at Checkout.com; previously Product Manager at Revolut and Wise. December 2026.",
+    role: "Head of Strategy & Operations, Checkout.com",
+    prev: "Previously Product Manager at Revolut and Wise",
   },
-  {
+  second: {
     q: "Robert is an outstanding mentee, being able to showcase great analytical, communication, and presentation skills. From carefully transforming complex datasets into insightful stories, to proactively applying every constructive feedback into his project, Robert showed determination towards becoming a top-tier data analyst in business settings. He is delightful to work with, and I have no doubt that he will continue to excel in applying data-driven solutions in business challenges. Anyone looking for a skilled and strategic-minded data professional would love having him on their team.",
     who: "Anushan Kirupakaran",
-    role: "Data Analyst at Apple; previously Data Analyst at TikTok. February 2025.",
+    role: "Data Analyst, Apple",
+    prev: "Previously Data Analyst at TikTok",
   },
-];
+};

@@ -17,7 +17,7 @@ const art = {
 import ApprovalFlow from "./ApprovalFlow";
 import MorePoints from "./MorePoints";
 import HighlightViz from "./HighlightViz";
-import SketchAvatar from "./SketchAvatar";
+import Reviews from "./Reviews";
 import { DegreeTimeline, MscVenn, TrialResults } from "./FoundationViz";
 import { profile, proof, chapters, aiCatches, skills, quotes, type Chapter } from "./data";
 
@@ -145,19 +145,13 @@ export default function Home() {
         <section className="proof" id="proof" aria-labelledby="proof-h">
           <div className="wrap">
             <h2 id="proof-h" className="eyebrow">What people say</h2>
-            <figure className="quote rv">
-              <blockquote><p>“{quotes.main.q}”</p></blockquote>
-              <figcaption><SketchAvatar initials="TD" /><span className="who"><strong>{quotes.main.who}</strong><span>{quotes.main.role}</span><span>{quotes.main.prev}</span></span></figcaption>
-            </figure>
-            <div className="quote-pair">
-              {([["third", "AD"], ["second", "AK"]] as const).map(([k, ini]) => (
-                <figure className="quote small rv" key={k}>
-                  <blockquote><p>“{quotes[k].q}”</p></blockquote>
-                  <figcaption><SketchAvatar initials={ini} /><span className="who"><strong>{quotes[k].who}</strong><span>{quotes[k].role}</span><span>{quotes[k].prev}</span></span></figcaption>
-                </figure>
-              ))}
-            </div>
+            <p className="rev-title">In their words.</p>
           </div>
+          <Reviews items={[
+            { ...quotes.main, ini: "TD" },
+            { ...quotes.third, ini: "AD" },
+            { ...quotes.second, ini: "AK" },
+          ]} />
         </section>
 
         <section className="specs" id="specs" aria-labelledby="specs-h">

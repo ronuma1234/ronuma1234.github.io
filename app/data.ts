@@ -163,18 +163,24 @@ export const skills = [
 
 export const quotes = {
   main: {
+    head: "He always gave it his all.",
+    org: "Checkout.com",
     q: "Robert was a very strong member of our team, he always gave it his all, with great attitude to learn and adapt even though we threw many different challenges at him. He's a great person to work with and will achieve great things in his career.",
     who: "Thomas Dobereiner",
     role: "Head of Strategy & Operations, Checkout.com",
     prev: "Previously Product Manager at Revolut and Wise",
   },
   second: {
+    head: "He is delightful to work with.",
+    org: "Mentor",
     q: "Robert is an outstanding mentee, being able to showcase great analytical, communication, and presentation skills. From carefully transforming complex datasets into insightful stories, to proactively applying every constructive feedback into his project, Robert showed determination towards becoming a top-tier data analyst in business settings. He is delightful to work with, and I have no doubt that he will continue to excel in applying data-driven solutions in business challenges. Anyone looking for a skilled and strategic-minded data professional would love having him on their team.",
     who: "Anushan Kirupakaran",
     role: "Data Analyst, Apple",
     prev: "Previously Data Analyst at TikTok",
   },
   third: {
+    head: "Absolutely fantastic to work with.",
+    org: "Checkout.com",
     q: "Robert was absolutely fantastic to work with – blending deep subject matter expertise with a can do attitude and a warm presence. Really enjoyed working alongside him and am sure he'll go on to do great things.",
     who: "Abi Dimmock",
     role: "Strategy & Operations, Checkout.com",

@@ -36,6 +36,14 @@ function More({ points }: { points: string[] }) {
   );
 }
 
+function Chips({ items, label, accentFirst = false }: { items: string[]; label: string; accentFirst?: boolean }) {
+  return (
+    <ul className="chips" aria-label={label}>
+      {items.map((t, i) => <li key={t} className={accentFirst && i === 0 ? "acc" : undefined}>{t}</li>)}
+    </ul>
+  );
+}
+
 function CaseTile() {
   // TODO: once sanitised screenshots exist, list them in caseStudy.images (app/data.ts).
   if (caseStudy.images.length) {
@@ -69,14 +77,15 @@ function Feature({ c, alt }: { c: Chapter; alt: boolean }) {
   return (
     <section className={`feature${alt ? " alt" : ""}`} id={c.id} aria-labelledby={`${c.id}-t`}>
       <div className="wrap">
-        <p className="eyebrow rv">{c.where} · {c.role} · {c.when}</p>
+        <p className="eyebrow rv">{c.where}</p>
+        <div className="rv"><Chips label="Role and dates" items={[...c.role.split(" · "), c.when]} accentFirst /></div>
         <h2 id={`${c.id}-t`} className="rv">{c.title}</h2>
         <p className="lead rv">{c.lead}</p>
         <dl className="figs rv">
           {c.stats.map((s) => <div key={s.t}><dt>{s.v}</dt><dd>{s.t}</dd></div>)}
         </dl>
         <More points={c.points} />
-        <p className="tags">{c.tags.join(" · ")}</p>
+        <Chips label="Tools and technologies" items={c.tags} />
         {c.caseStudy && <ApprovalFlow />}
         {c.caseStudy && <CaseTile />}
       </div>
@@ -181,7 +190,7 @@ export default function Home() {
             </figure>
             <figure className="quote small rv">
               <blockquote><p>“{quotes.second.q}”</p></blockquote>
-              <figcaption><strong>{quotes.second.who}</strong><span>{quotes.second.role} · {quotes.second.prev}</span></figcaption>
+              <figcaption><strong>{quotes.second.who}</strong><span>{quotes.second.role}</span><span>{quotes.second.prev}</span></figcaption>
             </figure>
           </div>
         </section>

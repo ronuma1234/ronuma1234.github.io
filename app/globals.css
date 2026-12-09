@@ -98,7 +98,10 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:clamp(1
 .more[open] summary::after{content:" −"}
 .more .c,.more[open] .o{display:none}
 .more[open] .c{display:inline}
-.tags{font-size:14px;color:var(--mute);margin:22px 0 0}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0}
+.chips li{font-size:13.5px;font-weight:500;line-height:1;padding:8px 13px;border-radius:99px;color:var(--text);background:color-mix(in srgb,var(--text) 5%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 80%,transparent)}
+.chips li.acc{color:var(--acc-t);background:color-mix(in srgb,var(--acc) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 30%,transparent)}
+.feature .eyebrow+div .chips{margin:0 0 22px}
 
 /* case-study tile */
 .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:clamp(24px,4vw,56px);margin-top:clamp(48px,6vw,80px);background:var(--bg2);border-radius:30px;padding:clamp(28px,4vw,56px);overflow:hidden}

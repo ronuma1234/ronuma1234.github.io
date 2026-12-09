@@ -22,8 +22,8 @@ const scattered = [
 
 const steps = [
   { s: "Intake", d: "Initiative submitted", state: "done" },
-  { s: "Scope", d: "Scope change logged · v2", state: "done" },
-  { s: "Approvals", d: "Senior leaders · C‑suite", state: "done", people: true },
+  { s: "Scope", d: "Scope change logged, v2", state: "done" },
+  { s: "Approvals", d: "Senior leaders and C‑suite", state: "done", people: true },
   { s: "Launch", d: "Ready to go", state: "now" },
 ];
 

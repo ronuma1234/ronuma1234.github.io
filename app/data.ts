@@ -39,7 +39,7 @@ export const chapters: Chapter[] = [
   {
     id: "foundations",
     n: "01",
-    where: "Liverpool · King's College London",
+    where: "Liverpool and King's College London",
     role: "BSc Computer Science · two MScs",
     when: "2020 – 2025",
     title: "Learn the machine. Then learn the money.",

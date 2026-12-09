@@ -14,6 +14,7 @@ const art = {
   photo: { hero: "robert-meeting", avatar: "robert-avatar",
     heroAlt: `Robert, in glasses and a navy quarter-zip, ${SCENE}`, avatarAlt: "Robert Onuma" },
 }[ART];
+import ApprovalFlow from "./ApprovalFlow";
 import { profile, proof, chapters, caseStudy, aiCatches, skills, quotes, type Chapter } from "./data";
 
 const SHOWN = 3;
@@ -76,6 +77,7 @@ function Feature({ c, alt }: { c: Chapter; alt: boolean }) {
         </dl>
         <More points={c.points} />
         <p className="tags">{c.tags.join(" · ")}</p>
+        {c.caseStudy && <ApprovalFlow />}
         {c.caseStudy && <CaseTile />}
       </div>
     </section>

@@ -110,7 +110,7 @@ export default function Home() {
           <div className="stage">
             <picture>
               <source srcSet={`${BP}/${art.hero}.webp`} type="image/webp" />
-              <img className={`hero-photo is-${ART}`} src={`${BP}/${art.hero}.${ART === "colour" ? "png" : "jpg"}`} width={ART === "colour" ? 1000 : 1536} height={ART === "colour" ? 1000 : 1024} fetchPriority="high" alt={art.heroAlt} />
+              <img className={`hero-photo is-${ART}`} src={`${BP}/${art.hero}.jpg`} width={1536} height={1024} fetchPriority="high" alt={art.heroAlt} />
             </picture>
           </div>
         </header>

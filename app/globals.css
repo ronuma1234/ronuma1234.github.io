@@ -195,6 +195,6 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:clamp(1
 :root[data-theme=dark] .stage::before{background:radial-gradient(ellipse at 50% 45%,#4a3326,#1c1c1e 60%,transparent 71%)}
 :root[data-theme=dark] .mini{background:#2c2c2e}
 
-.hero-photo.is-colour{width:min(100%,560px);margin:0 auto;border-radius:50%;box-shadow:0 40px 90px -40px rgba(0,0,0,.35)}
+.hero-photo.is-colour{border-radius:clamp(20px,3.2vw,40px);box-shadow:0 40px 90px -40px rgba(0,0,0,.4)}
 :root[data-theme=dark] .hero-photo.is-colour{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 120px -30px rgba(240,138,75,.35)}
 :root[data-theme=dark] .mini:has(.is-colour){background:#fff}

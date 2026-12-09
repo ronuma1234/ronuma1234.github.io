@@ -1,5 +1,6 @@
 "use client";
 import { useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 // A list that shows the first few points, then a "Show more" button that always
 // sits underneath the last visible item. Without JavaScript every point shows.
@@ -9,14 +10,17 @@ export default function MorePoints({ points, shown = 3 }: { points: string[]; sh
   const btn = useRef<HTMLButtonElement>(null);
   const toggle = () => {
     const closing = open;
-    const before = btn.current?.getBoundingClientRect().top ?? 0;
-    setOpen(!open);
-    if (closing) {
-      // Keep the button where the reader's eye is, instead of the page jumping.
-      requestAnimationFrame(() => {
-        const after = btn.current?.getBoundingClientRect().top ?? 0;
-        if (after !== before) window.scrollBy({ top: after - before, behavior: "instant" as ScrollBehavior });
-      });
+    flushSync(() => setOpen(!open));
+    if (!closing || !btn.current) return;
+    // Collapsing removes points above the button. Only if that leaves the button
+    // off the top of the screen, jump (no animation) so it sits just below the nav.
+    const top = btn.current.getBoundingClientRect().top;
+    if (top < 72) {
+      const html = document.documentElement;
+      const prev = html.style.scrollBehavior;
+      html.style.scrollBehavior = "auto";
+      window.scrollTo(0, window.scrollY + top - 120);
+      html.style.scrollBehavior = prev;
     }
   };
 

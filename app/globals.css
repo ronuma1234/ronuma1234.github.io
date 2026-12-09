@@ -124,6 +124,7 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:clamp(1
 .figs dt{font-size:clamp(44px,5.4vw,72px);font-weight:800;letter-spacing:-.05em;line-height:1;margin-bottom:12px}
 .figs div:first-child dt{color:var(--acc-t)}
 .figs dd{margin:0;font-size:16px;color:var(--mute);line-height:1.45}
+.feature{overflow-anchor:none}
 .detail ul{margin:0;padding:0;list-style:none}
 @media (min-width:900px){.detail ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,4vw,64px)}}
 .detail li{padding:14px 0;border-top:1px solid var(--line);font-size:17px}

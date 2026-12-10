@@ -56,11 +56,11 @@ function Launches() {
 
 function Ladder() {
   return (
-    <svg className="viz hviz hv-ladder" viewBox={VB} role="img" aria-label="From Portfolio Data and Automation Analyst up to AI Product Engineer">
+    <svg className="viz hviz hv-ladder" viewBox={VB} role="img" aria-label="From analyst up to a larger product-building role, at the same company">
       <rect className="step lo" x="2" y="64" width="104" height="30" rx="8" />
       <text className="lbl strong" x="54" y="83" textAnchor="middle">Analyst</text>
       <rect className="step hi" x="114" y="18" width="104" height="30" rx="8" />
-      <text className="hi-lbl" x="166" y="37" textAnchor="middle">AI Product Eng.</text>
+      <text className="hi-lbl" x="166" y="37" textAnchor="middle">Product build</text>
       <path className="arrow" d="M60 58 C60 34 80 33 106 33" pathLength={1} />
       <path className="head" d="M101 28 108 33 101 38" />
       <text className="lbl" x="218" y="83" textAnchor="end">same company</text>

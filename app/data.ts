@@ -15,7 +15,7 @@ export const proof: Proof[] = [
   { to: 20, pre: "£", suf: "k", label: "saved every month by replacing an outside vendor", from: "Foresight Group" },
   { to: 92, suf: "%", label: "faster sales decks: a full work day down to minutes", from: "Captify" },
   { text: "4→0", label: "off-track deliverables across three strategic launches", from: "Checkout.com" },
-  { text: "Analyst → AI Product Engineer", label: "the role my first months of work led to", from: "Checkout.com" },
+  { text: "Bigger remit", label: "hired as an analyst; my first months of work led to a larger role building the product", from: "Checkout.com" },
 ];
 
 export type Chapter = {
@@ -118,9 +118,9 @@ export const chapters: Chapter[] = [
     where: "Checkout.com",
     role: "AI Product Engineer (contract)",
     when: "Apr 2026 – present",
-    title: "Hired as an analyst. Shipping as an engineer.",
+    title: "Hired as an analyst. Trusted with the product.",
     lead:
-      "I joined as Portfolio Data & Automation Analyst and learned the Atlassian ecosystem and its APIs before day one, so I delivered from the first week. That work led to the AI Product Engineer role.",
+      "I joined as Portfolio Data & Automation Analyst and learned the Atlassian ecosystem and its APIs before day one, so I delivered from the first week. That work led to a larger role building the product itself.",
     scope: "Organisation-wide, up to the C-suite",
     scale: 100,
     stats: [
@@ -137,6 +137,46 @@ export const chapters: Chapter[] = [
     tags: ["TypeScript", "Next.js", "PostgreSQL", "AWS Bedrock", "Python", "Gemini", "Jira", "Claude Code", "GitHub Copilot"],
     approvalFlow: true,
   },
+];
+
+// Where I make impact: three areas, each backed by work described in the chapters.
+export const impact = [
+  {
+    h: "Product",
+    k: "Find the right problem.",
+    i: [
+      "Spotted problems nobody asked me to fix and pitched the fix: day-long sales decks at Captify, a £20k-a-month vendor at Foresight.",
+      "Built an AI intake process (impact assessment, classification, prioritisation) ranked among the highest by leadership.",
+      "Worked with product design and engineering on a collateral tool that cut a work day to minutes.",
+    ],
+  },
+  {
+    h: "Delivery",
+    k: "Get it over the line.",
+    i: [
+      "Built PDLC tooling that helped take off-track deliverables from 4 to 0, and at-risk from 12 to 3, across three strategic launches.",
+      "Reached 100% tracking coverage of eligible strategic initiatives by Q3, used by senior leaders and the C-suite.",
+      "Designed cost estimation that turned fragmented operational data into structured outputs for leadership planning.",
+    ],
+  },
+  {
+    h: "Engineering",
+    k: "Build it properly.",
+    i: [
+      "Shipped an organisation-wide approval product in TypeScript, Next.js, PostgreSQL and AWS Bedrock.",
+      "Built the Salesforce ↔ eFront ETL pipeline in Python, YAML and SQL that replaced the vendor.",
+      "Reviewed AI agents' plans against domain-driven design and corrected them before they shipped.",
+    ],
+  },
+];
+
+// How I work: soft skills, each with its evidence.
+export const howIWork = [
+  { h: "Ownership", t: "I spot the problem, pitch the fix and build it, without waiting to be asked." },
+  { h: "Stakeholders", t: "My approval product is used by senior leaders and the C-suite at Checkout.com." },
+  { h: "Communication", t: "“Carefully transforming complex datasets into insightful stories.”", by: "Anushan, mentor" },
+  { h: "Adaptability", t: "“Great attitude to learn and adapt even though we threw many different challenges at him.”", by: "Thomas, Checkout.com" },
+  { h: "Collaboration", t: "Worked across Product, Engineering, Sales and Marketing to deliver." },
 ];
 
 export const aiCatches = [

@@ -19,7 +19,7 @@ import MorePoints from "./MorePoints";
 import HighlightViz from "./HighlightViz";
 import Reviews from "./Reviews";
 import { DegreeTimeline, MscVenn, TrialResults } from "./FoundationViz";
-import { profile, proof, chapters, aiCatches, skills, quotes, type Chapter } from "./data";
+import { profile, proof, chapters, aiCatches, skills, quotes, impact, howIWork, type Chapter } from "./data";
 
 const SHOWN = 3;
 const foundations = chapters[0];
@@ -59,7 +59,7 @@ export default function Home() {
       <nav aria-label="Sections">
         <a className="brand" href="#top">Robert Onuma</a>
         <div className="links">
-          <a href="#highlights">Highlights</a><a href="#captify">Story</a><a href="#ai">AI</a>
+          <a href="#highlights">Highlights</a><a href="#impact">Impact</a><a href="#captify">Story</a><a href="#ai">AI</a>
           <a href="#proof">Proof</a><a href="#specs">Specs</a><a href="#next">Contact</a>
         </div>
         <ThemeToggle />
@@ -71,7 +71,7 @@ export default function Home() {
           <p className="eyebrow">Available {profile.available}</p>
           <h1>Robert Onuma.</h1>
           <p className="tagline">I fix what others miss.</p>
-          <p className="intro">AI product engineer: between product management and software engineering. I build AI that pays back in money and time.</p>
+          <p className="intro">I work where product, delivery and engineering meet, turning messy problems into shipped tools that pay back in money and time.</p>
           <div className="ctas">
             <a className="btn" href={`mailto:${profile.email}`}>Email me</a>
             <a className="link" href={profile.github}>GitHub <span aria-hidden="true">›</span></a>
@@ -99,6 +99,33 @@ export default function Home() {
                   <small>{p.from}</small>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="impact" id="impact" aria-labelledby="impact-h">
+          <div className="wrap">
+            <p className="eyebrow rv">Where I make impact</p>
+            <h2 id="impact-h" className="rv">Product. Delivery. Engineering.</h2>
+            <div className="impact-grid">
+              {impact.map((a, i) => (
+                <div className="imp rv" key={a.h} style={{ ["--d" as string]: `${i * 0.08}s` }}>
+                  <h3>{a.h}</h3>
+                  <p className="k">{a.k}</p>
+                  <ul>{a.i.map((t) => <li key={t}>{t}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+            <div className="how">
+              <h3 className="rv">How I work.</h3>
+              <dl className="how-grid">
+                {howIWork.map((w) => (
+                  <div className="how-item rv" key={w.h}>
+                    <dt>{w.h}</dt>
+                    <dd>{w.t}{w.by && <cite>{w.by}</cite>}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </section>
@@ -174,7 +201,7 @@ export default function Home() {
               </picture>
             </div>
             <h2 id="next-h">Available {profile.available}.</h2>
-            <p className="tagline">Permanent or contract. Between product and engineering, boosted by AI.</p>
+            <p className="tagline">Product, delivery or engineering. Permanent or contract.</p>
             <div className="ctas">
               <a className="btn" href={`mailto:${profile.email}`}>Email me</a>
               <CopyEmail email={profile.email} />

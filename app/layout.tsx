@@ -6,7 +6,7 @@ const description =
   "I fix what others miss. I work where product, delivery and engineering meet, turning messy problems into shipped tools that pay back in money and time. Available from January 2027.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ronuma1234.github.io"),
+  metadataBase: new URL("https://robertonuma.com"),
   title,
   description,
   // public/og.png: link-preview card (name, role, one headline figure).

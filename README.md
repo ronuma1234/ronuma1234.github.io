@@ -21,6 +21,6 @@ A static Next.js site, deployed to GitHub Pages by `.github/workflows/deploy.yml
    gh api -X POST repos/ronuma1234/ronuma1234.github.io/pages -f build_type=workflow
    gh workflow run deploy.yml
    ```
-4. After about two minutes the site is live at https://ronuma1234.github.io/
+4. After about two minutes the site is live at https://robertonuma.com/ (custom domain on Cloudflare DNS; GitHub address https://ronuma1234.github.io/ redirects there)
 
 Updating later: edit, then `git add . && git commit -m "Update" && git push`.

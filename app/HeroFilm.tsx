@@ -111,7 +111,7 @@ export default function HeroFilm() {
             ) : (
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" /><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" /></svg>
             )}
-            <span>{muted ? "Sound on" : "Sound off"}</span>
+            <span className="hide-sm">{muted ? "Sound on" : "Sound off"}</span>
           </button>
           <button type="button" className="fbtn" onClick={toggleCc} aria-pressed={cc} aria-label={cc ? "Hide captions" : "Show captions"}>
             <span className="cc">CC</span>
@@ -129,7 +129,7 @@ export default function HeroFilm() {
         </div>
 
         <button type="button" className="film-skip" onClick={skip}>
-          <span>{state === "ended" ? "Explore the site" : "Skip to the site"}</span>
+          <span>{state === "ended" ? <>Explore<span className="hide-xs"> the site</span></> : <>Skip<span className="hide-xs"> to the site</span></>}</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
         </button>
       </div>

@@ -433,9 +433,13 @@ html:not(.js) .more-btn{display:none}
 .film :focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media (max-width:560px){
   .hide-sm{display:none}
-  .film-skip{left:max(16px,var(--pad));transform:none}
-  .film-ctl{right:16px}
+  /* one tidy row: skip on the left, three round icon buttons on the right, all 44px tall and level */
+  .film-skip,.film-ctl{bottom:max(16px,env(safe-area-inset-bottom,0px))}
+  .film-skip{left:16px;transform:none;white-space:nowrap;padding:0 14px 0 16px}
+  .film-ctl{right:16px;gap:8px}
+  .film-ctl .fbtn{width:44px;height:44px;padding:0;justify-content:center}
 }
+@media (max-width:370px){.hide-xs{display:none}}
 @media (prefers-reduced-motion:reduce){.film-skip svg{animation:none}}
 
 /* reading progress, drawn by ScrollMotion */

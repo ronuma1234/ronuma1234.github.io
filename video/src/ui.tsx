@@ -170,3 +170,20 @@ export function Chip({ children, acc = false }: { children: React.ReactNode; acc
     </span>
   );
 }
+
+/** Centred content column with safe margins for both frames. */
+export function Frame({ children, align = "left", style }: { children: React.ReactNode; align?: "left" | "center"; style?: React.CSSProperties }) {
+  const { pick, px } = useLayout();
+  return (
+    <AbsoluteFill
+      style={{
+        padding: pick(`${px(110)}px ${px(170)}px`, `${px(120)}px ${px(80)}px`),
+        display: "flex", flexDirection: "column", justifyContent: "center",
+        alignItems: align === "center" ? "center" : "stretch", textAlign: align, ...style,
+      }}
+    >
+      {children}
+    </AbsoluteFill>
+  );
+}
+

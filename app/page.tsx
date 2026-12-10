@@ -1,6 +1,8 @@
 import CopyEmail from "./CopyEmail";
 import { MailIcon, ProfileIcon, CodeIcon, ArrowIcon } from "./Icons";
 import Motion from "./Motion";
+import HeroFilm from "./HeroFilm";
+import ScrollMotion from "./ScrollMotion";
 import ThemeToggle from "./ThemeToggle";
 // The SVG drawings in ./Portrait (Portrait, HeroScene) are kept so we can switch back.
 const MAILTO = `mailto:${profile.email}?subject=${encodeURIComponent("Opportunity for Robert Onuma")}`;
@@ -66,9 +68,12 @@ export default function Home() {
         </div>
         <ThemeToggle />
         <a className="pill" href={`mailto:${profile.email}`}>Email</a>
+        <span className="progress" aria-hidden="true" />
       </nav>
 
       <main>
+        <HeroFilm />
+
         <header className="hero" id="top">
           <p className="eyebrow">Available {profile.available}</p>
           <h1>Robert Onuma.</h1>
@@ -218,6 +223,7 @@ export default function Home() {
         <p>© 2026 {profile.name}.</p>
       </footer>
       <Motion />
+      <ScrollMotion />
     </>
   );
 }

@@ -410,3 +410,38 @@ html:not(.js) .more-btn{display:none}
   .flow-stat b{font-size:40px}
   .flow-stat span{font-size:14px}
 }
+
+/* story film: the first thing on the page, full-bleed and always dark */
+.film{position:relative;padding:0;height:calc(100svh - 52px);min-height:420px;max-height:1200px;background:#000;overflow:hidden}
+.film-inner{position:absolute;inset:0;background:#000;overflow:hidden;transform-origin:50% 0;will-change:transform}
+.film video,.film-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.film video{opacity:0;transition:opacity .6s}
+.film video.on{opacity:1}
+.film-poster{display:contents}
+.film-ctl{position:absolute;right:max(20px,var(--pad));bottom:max(20px,env(safe-area-inset-bottom,0px));display:flex;gap:10px;z-index:2}
+.fbtn,.film-skip,.film-play{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:600 14px var(--sans);color:#fff;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border-radius:99px;min-height:44px;padding:0 16px;transition:background .2s,transform .2s}
+.fbtn:hover,.film-skip:hover{background:rgba(255,255,255,.24)}
+.fbtn svg,.film-skip svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fbtn svg .fill{fill:currentColor;stroke:none}
+.film-skip{position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2}
+.film-skip svg{animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(3px)}}
+.film-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;min-height:64px;padding:0 28px 0 22px;font-size:18px;background:var(--acc);box-shadow:0 16px 40px -10px rgba(10,102,255,.7)}
+.film-play:hover{transform:translate(-50%,-50%) scale(1.04)}
+.film-play svg{width:22px;height:22px;fill:currentColor}
+.film-play small{font-weight:500;opacity:.8;margin-left:6px;font-size:14px}
+.film :focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (max-width:560px){
+  .hide-sm{display:none}
+  .film-skip{left:max(16px,var(--pad));transform:none}
+  .film-ctl{right:16px}
+}
+@media (prefers-reduced-motion:reduce){.film-skip svg{animation:none}}
+
+/* reading progress, drawn by ScrollMotion */
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.progress{display:none}}
+/* parallax drift without touching the reveal's transform */
+.hl-card,.b-card,.imp{translate:0 var(--py,0px)}
+/* AI corrections: the strike-through is drawn on scroll */
+.js .catch .del{text-decoration:none;background:linear-gradient(#6aa1ff,#6aa1ff) no-repeat 0 55%/calc(var(--strike,1) * 100%) 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}

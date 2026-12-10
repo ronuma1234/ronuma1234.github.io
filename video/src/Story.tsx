@@ -196,10 +196,10 @@ export const Story: React.FC<{ music?: boolean; voice?: boolean }> = ({ music = 
       })()}
       {/* music dips under the narrator and comes back up between lines */}
       {music && <Audio src={staticFile("music.wav")} volume={(f) => {
-        if (!voice) return 0.9;
+        if (!voice) return 0.5;
         let d = 0;
         for (const [a, b] of speech) d = Math.max(d, interpolate(f, [a - 10, a, b, b + 20], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
-        return 0.85 - 0.6 * d;
+        return 0.45 - 0.33 * d; // ~0.12 under the voice, 0.45 between lines
       }} />}
     </AbsoluteFill>
   );

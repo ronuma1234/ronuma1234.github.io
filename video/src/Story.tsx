@@ -131,10 +131,10 @@ function Quote({ dur }: { dur: number }) {
     <Scene dur={dur}>
       <Frame align="center">
         <div style={{ fontSize: px(240), lineHeight: 0.7, fontWeight: 700, fontFamily: "Georgia, 'Times New Roman', serif", color: C.acc, opacity: mark, transform: `scale(${0.7 + 0.3 * mark})`, height: px(110) }}>“</div>
-        <Words text="He always gave it his all." delay={10} size={px(pick(104, 92))} weight={700} />
+        <Words text="A very strong member of our team." delay={10} size={px(pick(86, 84))} weight={700} hl={["very", "strong"]} mark="strong" markAt={50} />
         <Rise delay={60}>
           <div style={{ fontSize: px(pick(34, 32)), color: C.mute, lineHeight: 1.45, maxWidth: px(1150), marginTop: px(34), fontWeight: 500 }}>
-            “…with great attitude to learn and adapt even though we threw many different challenges at him.”
+            “…he always gave it his all, with great attitude to learn and adapt even though we threw many different challenges at him.”
           </div>
         </Rise>
         <Rise delay={100}>

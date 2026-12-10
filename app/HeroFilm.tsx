@@ -85,7 +85,7 @@ export default function HeroFilm() {
           but he built a tool that made sales decks 92% faster. At Foresight Group he replaced a £20,000-a-month vendor with an
           in-house pipeline. At Checkout.com he was hired as an analyst and trusted with the product: an approval product used
           up to the C-suite, off-track deliverables from 4 to 0, at-risk from 12 to 3. He makes sure AI builds the right thing.
-          Thomas Dobereiner of Checkout.com: &ldquo;He always gave it his all.&rdquo; Product, delivery, engineering. Available January 2027.
+          Thomas Dobereiner of Checkout.com: &ldquo;Robert was a very strong member of our team.&rdquo; Product, delivery, engineering. Available January 2027.
         </p>
 
         {ask && (

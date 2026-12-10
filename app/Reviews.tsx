@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import SketchAvatar from "./SketchAvatar";
 
-type Review = { head: string; org: string; q: string; who: string; role: string; prev: string; ini: "TD" | "AK" | "AD" };
+type Review = { head: string; em?: string; org: string; q: string; who: string; role: string; prev: string; ini: "TD" | "AK" | "AD" };
 
 // Horizontal, scroll-snapped review cards. Swipe/trackpad scroll natively; the
 // arrow buttons and arrow keys move one card. Only the track scrolls, never the page.
@@ -47,7 +47,9 @@ export default function Reviews({ items }: { items: Review[] }) {
           <figure className="rev" role="group" aria-roledescription="slide" aria-label={`Review ${i + 1} of ${items.length}`} key={r.who}>
             <p className="rev-org">{r.org}</p>
             <p className="rev-head">{r.head}</p>
-            <blockquote><p>“{r.q}”</p></blockquote>
+            <blockquote><p>“{r.em && r.q.includes(r.em)
+              ? <>{r.q.split(r.em)[0]}<strong className="rev-em">{r.em}</strong>{r.q.split(r.em).slice(1).join(r.em)}</>
+              : r.q}”</p></blockquote>
             <figcaption>
               <SketchAvatar initials={r.ini} />
               <span className="who"><strong>{r.who}</strong><span>{r.role}</span><span>{r.prev}</span></span>

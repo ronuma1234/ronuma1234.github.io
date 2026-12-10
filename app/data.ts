@@ -203,7 +203,8 @@ export const skills = [
 
 export const quotes = {
   main: {
-    head: "He always gave it his all.",
+    head: "A very strong member of our team.",
+    em: "a very strong member of our team",
     org: "Checkout.com",
     q: "Robert was a very strong member of our team, he always gave it his all, with great attitude to learn and adapt even though we threw many different challenges at him. He's a great person to work with and will achieve great things in his career.",
     who: "Thomas Dobereiner",

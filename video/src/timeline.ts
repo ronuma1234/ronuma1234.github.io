@@ -8,7 +8,7 @@ export const scenes = [
   { id: "foresight", dur: 330 },   // 34s  The £20k-a-month leak.
   { id: "checkout", dur: 420 },    // 45s  Hired as an analyst. Trusted with the product.
   { id: "ai", dur: 270 },          // 59s  AI builds fast.
-  { id: "quote", dur: 240 },       // 68s  He always gave it his all.
+  { id: "quote", dur: 240 },       // 68s  A very strong member of our team.
   { id: "end", dur: 240 },         // 76s  Product. Delivery. Engineering. Available January 2027.
 ] as const;
 export const TOTAL = scenes.reduce((a, s) => a + s.dur, 0); // 2520 = 84 s

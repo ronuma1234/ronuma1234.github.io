@@ -11,12 +11,13 @@ const cuts = {
 
 type State = "idle" | "playing" | "paused" | "ended";
 
-/** The 84-second story film that opens the page. Autoplays muted, never with sound until asked. */
+/** The 90-second story film that opens the page. Autoplays muted, never with sound until asked. */
 export default function HeroFilm() {
   const ref = useRef<HTMLVideoElement>(null);
   const [state, setState] = useState<State>("idle");
   const [muted, setMuted] = useState(true);
   const [ready, setReady] = useState(false);
+  const [cc, setCc] = useState(false);
   const [ask, setAsk] = useState(false); // show the big play button (reduced motion, data saver, or autoplay refused)
   const wanted = useRef(true); // false once the visitor pauses; we never fight them
 
@@ -48,6 +49,12 @@ export default function HeroFilm() {
     setMuted(el.muted);
     if (!el.muted && (el.paused || el.ended)) { if (el.ended) el.currentTime = 0; wanted.current = true; el.play(); }
   };
+  const toggleCc = () => {
+    const t = v().textTracks[0];
+    if (!t) return;
+    t.mode = t.mode === "showing" ? "hidden" : "showing";
+    setCc(t.mode === "showing");
+  };
   const togglePlay = () => {
     const el = v();
     if (el.ended) { el.currentTime = 0; wanted.current = true; el.play(); return; }
@@ -62,7 +69,7 @@ export default function HeroFilm() {
   const playLabel = state === "ended" ? "Replay" : state === "playing" ? "Pause" : "Play";
 
   return (
-    <section className="film" id="film" aria-label="Robert's story in 84 seconds">
+    <section className="film" id="film" aria-label="Robert's story in 90 seconds">
       <div className="film-inner">
         <picture className="film-poster">
           <source media="(max-aspect-ratio: 1/1)" srcSet={cuts.tall.poster} />
@@ -78,9 +85,11 @@ export default function HeroFilm() {
           onPlaying={() => { setState("playing"); setReady(true); setAsk(false); }}
           onPause={(e) => setState(e.currentTarget.ended ? "ended" : "paused")}
           onEnded={() => setState("ended")}
-        />
+        >
+          <track kind="captions" srcLang="en" label="English" src={`${V}/captions.vtt`} />
+        </video>
         <p id="film-desc" className="sr-only">
-          A short film with music and on-screen text. Most problems hide in plain sight; Robert goes looking for them.
+          A short film with a narrator, music and on-screen text. Most problems hide in plain sight; Robert goes looking for them.
           He holds a first-class BSc in Computer Science and two MScs from King&apos;s College London. At Captify, nobody asked,
           but he built a tool that made sales decks 92% faster. At Foresight Group he replaced a £20,000-a-month vendor with an
           in-house pipeline. At Checkout.com he was hired as an analyst and trusted with the product: an approval product used
@@ -91,7 +100,7 @@ export default function HeroFilm() {
         {ask && (
           <button type="button" className="film-play" onClick={togglePlay}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" /></svg>
-            <span>Watch my story <small>84 seconds</small></span>
+            <span>Watch my story <small>90 seconds</small></span>
           </button>
         )}
 
@@ -103,6 +112,9 @@ export default function HeroFilm() {
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" /><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" /></svg>
             )}
             <span>{muted ? "Sound on" : "Sound off"}</span>
+          </button>
+          <button type="button" className="fbtn" onClick={toggleCc} aria-pressed={cc} aria-label={cc ? "Hide captions" : "Show captions"}>
+            <span className="cc">CC</span>
           </button>
           <button type="button" className="fbtn" onClick={togglePlay} aria-label={playLabel}>
             {state === "playing" ? (

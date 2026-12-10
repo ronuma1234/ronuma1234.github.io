@@ -1,0 +1,60 @@
+{
+ "voice": "bm_lewis",
+ "deepen": 0.94,
+ "scenes": [
+  {
+   "id": "open",
+   "dur": 192,
+   "voStart": 18,
+   "voFrames": 150
+  },
+  {
+   "id": "name",
+   "dur": 210,
+   "voStart": 18,
+   "voFrames": 118
+  },
+  {
+   "id": "foundations",
+   "dur": 300,
+   "voStart": 18,
+   "voFrames": 254
+  },
+  {
+   "id": "captify",
+   "dur": 330,
+   "voStart": 18,
+   "voFrames": 278
+  },
+  {
+   "id": "foresight",
+   "dur": 339,
+   "voStart": 18,
+   "voFrames": 297
+  },
+  {
+   "id": "checkout",
+   "dur": 469,
+   "voStart": 18,
+   "voFrames": 427
+  },
+  {
+   "id": "ai",
+   "dur": 270,
+   "voStart": 18,
+   "voFrames": 131
+  },
+  {
+   "id": "quote",
+   "dur": 265,
+   "voStart": 18,
+   "voFrames": 223
+  },
+  {
+   "id": "end",
+   "dur": 261,
+   "voStart": 18,
+   "voFrames": 219
+  }
+ ]
+}

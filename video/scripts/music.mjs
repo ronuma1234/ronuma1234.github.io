@@ -2,17 +2,19 @@
 // Calm, confident, a little cinematic: warm pads, a plucked arpeggio, a soft pulse in the middle,
 // a breakdown for the AI and quote scenes, and a resolving final chord.
 // Usage: node scripts/music.mjs  ->  public/music.wav
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
+const nar = JSON.parse(readFileSync(new URL("../src/narration.json", import.meta.url)));
+const starts = {}; { let t = 0; for (const s of nar.scenes) { starts[s.id] = t / 30; t += s.dur; } starts.total = t / 30; }
 
 const SR = 44100;
-const DUR = 84; // seconds, matches the video
+const DUR = Math.ceil(starts.total); // seconds, matches the video
 const N = SR * DUR;
 const L = new Float32Array(N), R = new Float32Array(N);
 const BPM = 100, BEAT = 60 / BPM, BAR = BEAT * 4;
 const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
 
 // Section times (seconds), aligned to the scenes in src/timeline.ts
-const T = { arp: 6, drums: 13, breakdown: 59, quote: 68, end: 76 };
+const T = { arp: starts.name, drums: starts.foundations, breakdown: starts.ai, quote: starts.quote, end: starts.end };
 
 // Dmaj7 | Bm7 | Gmaj7 | Asus4, two bars each
 const prog = [

@@ -8,3 +8,4 @@ next-env.d.ts
 video/node_modules/
 video/out/
 video/public/music.wav
+video/public/vo/

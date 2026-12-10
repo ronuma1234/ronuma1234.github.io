@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, Easing } from "remotion";
-import { scenes, TOTAL } from "./timeline";
+import { scenes, speech, TOTAL } from "./timeline";
 import { Backdrop, C, Counter, Eyebrow, Frame, MONO, Rise, Scene, Words, useLayout, useProgress, useSpring } from "./ui";
 import { AI, Captify, Checkout, Foundations, Name, Orbits } from "./scenes";
 
@@ -172,21 +172,35 @@ function End({ dur }: { dur: number }) {
 
 const map = { open: Open, name: Name, foundations: Foundations, captify: Captify, foresight: Foresight, checkout: Checkout, ai: AI, quote: Quote, end: End };
 
-export const Story: React.FC<{ music?: boolean }> = ({ music = true }) => {
+export const Story: React.FC<{ music?: boolean; voice?: boolean }> = ({ music = true, voice = true }) => {
   let t = 0;
   return (
     <AbsoluteFill style={{ background: C.bg }}>
       <Backdrop />
       {scenes.map((s) => {
         const from = t; t += s.dur;
-        const Comp = map[s.id];
+        const Comp = map[s.id] as React.FC<{ dur: number }>;
         return (
           <Sequence key={s.id} from={from} durationInFrames={s.id === "end" ? TOTAL - from : s.dur} name={s.id}>
             <Comp dur={s.dur} />
           </Sequence>
         );
       })}
-      {music && <Audio src={staticFile("music.wav")} />}
+      {/* narrator, one clip per scene */}
+      {voice && (() => {
+        let t0 = 0;
+        return scenes.map((s) => {
+          const from = t0 + s.voStart; t0 += s.dur;
+          return <Sequence key={`vo-${s.id}`} from={from} durationInFrames={s.voFrames + 6} name={`vo-${s.id}`}><Audio src={staticFile(`vo/${s.id}.wav`)} volume={1} /></Sequence>;
+        });
+      })()}
+      {/* music dips under the narrator and comes back up between lines */}
+      {music && <Audio src={staticFile("music.wav")} volume={(f) => {
+        if (!voice) return 0.9;
+        let d = 0;
+        for (const [a, b] of speech) d = Math.max(d, interpolate(f, [a - 10, a, b, b + 20], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+        return 0.85 - 0.6 * d;
+      }} />}
     </AbsoluteFill>
   );
 };

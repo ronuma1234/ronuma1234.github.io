@@ -1,7 +1,9 @@
 import CopyEmail from "./CopyEmail";
+import { MailIcon, ProfileIcon, CodeIcon, ArrowIcon } from "./Icons";
 import Motion from "./Motion";
 import ThemeToggle from "./ThemeToggle";
 // The SVG drawings in ./Portrait (Portrait, HeroScene) are kept so we can switch back.
+const MAILTO = `mailto:${profile.email}?subject=${encodeURIComponent("Opportunity for Robert Onuma")}`;
 const BP = process.env.NEXT_PUBLIC_BASE_PATH || "";
 // One-line switch: "colour" = colour sketch, "sketch" = ink outline only, "photo" = the original picture.
 const ART = "colour" as "colour" | "sketch" | "photo";
@@ -73,9 +75,9 @@ export default function Home() {
           <p className="tagline">I fix what others miss.</p>
           <p className="intro">I work where product, delivery and engineering meet, turning messy problems into shipped tools that pay back in money and time.</p>
           <div className="ctas">
-            <a className="btn" href={`mailto:${profile.email}`}>Email me</a>
-            <a className="link" href={profile.github}>GitHub <span aria-hidden="true">›</span></a>
-            <a className="link" href={profile.linkedin}>LinkedIn <span aria-hidden="true">›</span></a>
+            <a className="btn primary" href={MAILTO}><MailIcon />Email me</a>
+            <a className="btn outline" href={profile.linkedin}><ProfileIcon />LinkedIn<ArrowIcon /></a>
+            <a className="btn outline" href={profile.github}><CodeIcon />GitHub<ArrowIcon /></a>
           </div>
           <div className="stage">
             <picture>
@@ -202,13 +204,12 @@ export default function Home() {
             </div>
             <h2 id="next-h">Available {profile.available}.</h2>
             <p className="tagline">Product, delivery or engineering. Permanent or contract.</p>
-            <div className="ctas">
-              <a className="btn" href={`mailto:${profile.email}`}>Email me</a>
+            <div className="ctas end">
+              <a className="btn primary" href={MAILTO}><MailIcon />Email me</a>
               <CopyEmail email={profile.email} />
-              <a className="link" href={profile.linkedin}>LinkedIn <span aria-hidden="true">›</span></a>
-              <a className="link" href={profile.github}>GitHub <span aria-hidden="true">›</span></a>
+              <a className="btn outline" href={profile.linkedin}><ProfileIcon />LinkedIn<ArrowIcon /></a>
+              <a className="btn outline" href={profile.github}><CodeIcon />GitHub<ArrowIcon /></a>
             </div>
-            <p className="addr">{profile.email}</p>
           </div>
         </section>
       </main>
